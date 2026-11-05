@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run attack-path demo",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/run_demo.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
