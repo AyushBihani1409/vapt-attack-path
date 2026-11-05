@@ -9,6 +9,7 @@ Outputs (in results/):
   remediation_plan.csv    ordered patch list from our method
 """
 
+import argparse
 import csv
 import sys
 from pathlib import Path
@@ -26,8 +27,7 @@ from attack_graph import (all_attack_paths, best_subset, build_graph, cve_table,
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "network.json"
-OUT = ROOT / "results"
-OUT.mkdir(exist_ok=True)
+OUT = ROOT / "results"  # main() points this at results/<name>/ when --data is not the default
 
 K_MAX = 8        # how many patches to simulate on the comparison chart
 K_SHOW = 3       # how many patches to apply in the "after" picture
@@ -165,7 +165,15 @@ def draw_comparison(curves, filename):
 # Main
 # ----------------------------------------------------------------------------
 def main():
-    data = load_network(DATA_FILE)
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default=str(DATA_FILE), help="network JSON (default: data/network.json)")
+    args = ap.parse_args()
+    data_file = Path(args.data)
+    if data_file.resolve() != DATA_FILE.resolve():
+        OUT = ROOT / "results" / data_file.stem  # keep the sample-data results untouched
+    OUT.mkdir(parents=True, exist_ok=True)
+    data = load_network(data_file)
     edges = data["edges"]
     paths = all_attack_paths(data)
     samples = make_samples(data)

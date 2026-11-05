@@ -58,3 +58,11 @@ Patching the 3 CVEs chosen by path disruption closes all 18 attack paths. The sa
 2. Parse real Nmap/OpenVAS output into `network.json` (a `scan_parser.py`).
 3. Optional: add a small Docker lab and validate a few edges with Metasploit.
 4. Add patch cost per CVE and rank by risk reduced per unit of effort.
+
+## Real vulnerability data (Phase 1)
+```
+python src/enrich_network.py          # data/network.json -> data/network_enriched.json (original untouched)
+python src/enrich_network.py --refresh  # ignore the cache and download again
+python src/run_demo.py --data data/network_enriched.json   # results go to results/network_enriched/
+```
+Sources: NVD (CVSS v4.0 > 3.1 > 3.0 > 2.0), FIRST EPSS, CISA KEV. Responses are cached in `data/cache/` with the fetch date, so reruns work offline. Set `NVD_API_KEY` for faster NVD fetches. A CVE with no data from a source is reported as MISSING and keeps its sample value. `data/network.json` stays frozen as the test fixture; the 18-path / 3-patch baseline applies to it only.

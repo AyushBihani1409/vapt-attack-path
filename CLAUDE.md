@@ -16,6 +16,7 @@ Defensive project. Only scan or test machines the student owns or has written pe
 
 ## Where things are
 - `src/attack_graph.py`: graph, paths, risk, Monte Carlo, strategies.
-- `src/run_demo.py`: end-to-end demo and charts.
+- `src/run_demo.py`: end-to-end demo and charts (`--data <path>`).
+- `src/enrich.py`, `src/enrich_network.py`: NVD/EPSS/KEV fetch + cache, writes `data/network_enriched.json`.
 - `data/network.json`: sample network (CVE ids real; CVSS/EPSS/KEV values are illustrative until Phase 1).
 - `results/`: generated output.

@@ -1,0 +1,286 @@
+{
+  "_note": "Enriched from NVD, FIRST EPSS and CISA KEV (cache snapshot dates: 2026-11-05). Missing: none.",
+  "entry_points": [
+    "Internet"
+  ],
+  "targets": {
+    "DB": 10,
+    "DC": 10
+  },
+  "hosts": {
+    "Internet": {
+      "zone": "external",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "desc": "Attacker starting point"
+    },
+    "DevBox": {
+      "zone": "DMZ",
+      "pos": [
+        3.5,
+        6.3
+      ],
+      "desc": "Old dev box (dead end, no route inward)"
+    },
+    "Web1": {
+      "zone": "DMZ",
+      "pos": [
+        3.5,
+        4.2
+      ],
+      "desc": "Apache web server"
+    },
+    "Web2": {
+      "zone": "DMZ",
+      "pos": [
+        3.5,
+        2.1
+      ],
+      "desc": "Java/Spring web app"
+    },
+    "VPN": {
+      "zone": "DMZ",
+      "pos": [
+        3.5,
+        0.0
+      ],
+      "desc": "VPN gateway"
+    },
+    "Mail": {
+      "zone": "DMZ",
+      "pos": [
+        3.5,
+        -2.1
+      ],
+      "desc": "Mail server"
+    },
+    "Printer": {
+      "zone": "DMZ",
+      "pos": [
+        3.5,
+        -4.2
+      ],
+      "desc": "Network printer (dead end, no route inward)"
+    },
+    "Jump": {
+      "zone": "internal",
+      "pos": [
+        6.5,
+        3.9
+      ],
+      "desc": "Jump host, only way into the internal zone from the web tier"
+    },
+    "HR-PC": {
+      "zone": "internal",
+      "pos": [
+        6.5,
+        -1.6
+      ],
+      "desc": "HR workstation"
+    },
+    "App1": {
+      "zone": "internal",
+      "pos": [
+        9.5,
+        5.8
+      ],
+      "desc": "Application server 1"
+    },
+    "App2": {
+      "zone": "internal",
+      "pos": [
+        9.5,
+        3.4
+      ],
+      "desc": "Application server 2"
+    },
+    "FileSrv": {
+      "zone": "internal",
+      "pos": [
+        9.5,
+        -1.0
+      ],
+      "desc": "File server"
+    },
+    "DB": {
+      "zone": "restricted",
+      "pos": [
+        13.0,
+        4.4
+      ],
+      "desc": "Customer database (crown jewel)"
+    },
+    "DC": {
+      "zone": "restricted",
+      "pos": [
+        13.0,
+        -0.6
+      ],
+      "desc": "Domain controller (crown jewel)"
+    }
+  },
+  "edges": [
+    {
+      "src": "Internet",
+      "dst": "Web1",
+      "cve": "CVE-2021-41773",
+      "cvss": 9.8,
+      "epss": 0.99992,
+      "kev": true
+    },
+    {
+      "src": "Internet",
+      "dst": "Web2",
+      "cve": "CVE-2022-22965",
+      "cvss": 9.8,
+      "epss": 0.99638,
+      "kev": true
+    },
+    {
+      "src": "Internet",
+      "dst": "VPN",
+      "cve": "CVE-2019-11510",
+      "cvss": 10.0,
+      "epss": 0.99999,
+      "kev": true
+    },
+    {
+      "src": "Internet",
+      "dst": "Mail",
+      "cve": "CVE-2021-44228",
+      "cvss": 10.0,
+      "epss": 0.99999,
+      "kev": true
+    },
+    {
+      "src": "Mail",
+      "dst": "Printer",
+      "cve": "CVE-2014-6271",
+      "cvss": 9.8,
+      "epss": 0.99999,
+      "kev": true
+    },
+    {
+      "src": "Web1",
+      "dst": "DevBox",
+      "cve": "CVE-2019-0708",
+      "cvss": 9.8,
+      "epss": 0.99999,
+      "kev": true
+    },
+    {
+      "src": "Web1",
+      "dst": "Jump",
+      "cve": "CVE-2021-3156",
+      "cvss": 7.8,
+      "epss": 0.99962,
+      "kev": true
+    },
+    {
+      "src": "Web2",
+      "dst": "Jump",
+      "cve": "CVE-2021-3156",
+      "cvss": 7.8,
+      "epss": 0.99962,
+      "kev": true
+    },
+    {
+      "src": "VPN",
+      "dst": "Jump",
+      "cve": "CVE-2021-3156",
+      "cvss": 7.8,
+      "epss": 0.99962,
+      "kev": true
+    },
+    {
+      "src": "VPN",
+      "dst": "HR-PC",
+      "cve": "CVE-2021-34527",
+      "cvss": 8.8,
+      "epss": 0.99792,
+      "kev": true
+    },
+    {
+      "src": "Web2",
+      "dst": "App2",
+      "cve": "CVE-2020-1938",
+      "cvss": 9.8,
+      "epss": 0.9927,
+      "kev": true
+    },
+    {
+      "src": "Jump",
+      "dst": "App1",
+      "cve": "CVE-2018-7600",
+      "cvss": 9.8,
+      "epss": 0.99991,
+      "kev": true
+    },
+    {
+      "src": "Jump",
+      "dst": "App2",
+      "cve": "CVE-2018-7600",
+      "cvss": 9.8,
+      "epss": 0.99991,
+      "kev": true
+    },
+    {
+      "src": "Jump",
+      "dst": "FileSrv",
+      "cve": "CVE-2017-0144",
+      "cvss": 8.8,
+      "epss": 0.9923,
+      "kev": true
+    },
+    {
+      "src": "HR-PC",
+      "dst": "FileSrv",
+      "cve": "CVE-2017-0144",
+      "cvss": 8.8,
+      "epss": 0.9923,
+      "kev": true
+    },
+    {
+      "src": "App1",
+      "dst": "DB",
+      "cve": "CVE-2012-2122",
+      "cvss": 5.1,
+      "epss": 0.96619,
+      "kev": false
+    },
+    {
+      "src": "App2",
+      "dst": "DB",
+      "cve": "CVE-2012-2122",
+      "cvss": 5.1,
+      "epss": 0.96619,
+      "kev": false
+    },
+    {
+      "src": "FileSrv",
+      "dst": "DB",
+      "cve": "CVE-2020-0796",
+      "cvss": 10.0,
+      "epss": 0.9981,
+      "kev": true
+    },
+    {
+      "src": "FileSrv",
+      "dst": "DC",
+      "cve": "CVE-2021-42287",
+      "cvss": 7.5,
+      "epss": 0.7717,
+      "kev": true
+    },
+    {
+      "src": "Jump",
+      "dst": "DC",
+      "cve": "CVE-2020-1472",
+      "cvss": 5.5,
+      "epss": 0.99389,
+      "kev": true
+    }
+  ]
+}
