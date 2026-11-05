@@ -34,7 +34,8 @@ def _cve(rng, i, dead_end=False):
     return {"cve": f"CVE-9999-{i:05d}", "cvss": cvss, "epss": epss, "kev": kev}
 
 
-def generate(n_hosts, seed, dead_end_share=0.15, lateral_deg=1.5, pool_ratio=0.5, n_targets=2):
+def generate(n_hosts, seed, dead_end_share=0.15, lateral_deg=1.5, pool_ratio=0.5, n_targets=2,
+             target_cves=3):
     """Return a network dict in the network.json schema. Same arguments -> identical output."""
     assert n_hosts >= 8, "need at least 8 hosts for 3 zones plus targets"
     rng = random.Random(seed)
@@ -67,8 +68,14 @@ def generate(n_hosts, seed, dead_end_share=0.15, lateral_deg=1.5, pool_ratio=0.5
         if host in dead:
             next_id += 1
             return [_cve(rng, next_id, dead_end=True)]
-        picks = rng.choices(pool, weights=weights, k=rng.choice([1, 1, 2]))
-        return list({c["cve"]: c for c in picks}.values())
+        # crown jewels expose several services, so no single patch protects them outright
+        k = target_cves if host in targets else rng.choice([1, 2, 3])
+        picks = []
+        while len(picks) < k:  # k DISTINCT CVEs
+            c = rng.choices(pool, weights=weights)[0]
+            if c not in picks:
+                picks.append(c)
+        return picks
 
     # 4. edges: every non-Internet host is attacked from 1-3 live hosts one zone back,
     #    and sometimes laterally from a live host in its own zone.

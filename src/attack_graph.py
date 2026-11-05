@@ -191,32 +191,129 @@ def rank_random(data, paths, seed):
     return cves
 
 
-def rank_disruption(data, paths):
+def cve_costs(data):
+    """Patch cost per CVE (the `cost` field of its edges, default 1)."""
+    return {e["cve"]: e["cost"] for e in data["edges"]}
+
+
+def rank_disruption(data, paths, cost_aware=False):
     """Greedy attack-path disruption (our method).
 
-    Repeatedly pick the CVE whose patch removes the most remaining weighted path risk.
+    Repeatedly pick the CVE whose patch removes the most remaining weighted path risk
+    (cost_aware=True: the most risk removed PER UNIT OF PATCH COST).
     Ties are broken by fewer surviving paths, then CVE id. Once no path is left,
     the remaining CVEs are appended by CVSS (they no longer matter for the targets).
+    Why greedy is reasonable: "path weight removed" is a monotone submodular function
+    of the patch set, so greedy is guaranteed at least (1 - 1/e) ~ 63% of the optimum
+    (for single-CVE hops and unit costs; brute force / ILP measure the real gap).
     """
     edges = data["edges"]
+    cost = cve_costs(data)
     remaining = [r["cve"] for r in cve_table(data, paths)]  # CVSS order = fallback order
     chosen = []
     while remaining:
-        base = weighted_risk(data, paths, frozenset(chosen))
+        live = surviving_paths(paths, edges, frozenset(chosen))  # dead paths cannot change
+        base = weighted_risk(data, live, frozenset(chosen))
         if base == 0:
             chosen.extend(remaining)
             break
         best = None
         for c in sorted(remaining):
             patched = frozenset(chosen + [c])
-            risk = weighted_risk(data, paths, patched)
-            n_live = len(surviving_paths(paths, edges, patched))
-            key = (risk, n_live, c)
+            risk = weighted_risk(data, live, patched)
+            n_live = len(surviving_paths(live, edges, patched))
+            key = ((-(base - risk) / cost[c],) if cost_aware else ()) + (risk, n_live, c)
             if best is None or key < best[0]:
                 best = (key, c)
         chosen.append(best[1])
         remaining.remove(best[1])
     return chosen
+
+
+def rank_cost_aware(data, paths):
+    """Cost-aware greedy: risk removed per unit of patch cost."""
+    return rank_disruption(data, paths, cost_aware=True)
+
+
+def _then_rest(data, paths, first):
+    """Full ordering: `first`, then every other CVE in CVSS order."""
+    return first + [c for c in rank_cvss(data, paths) if c not in first]
+
+
+def rank_mincut(data, paths):
+    """Min-cut baseline: patch the CVEs on a minimum cut between entry points and targets.
+
+    Capacity of a host-pair edge = number of CVEs on it (patches needed to close it).
+    Caveat: one CVE can sit on many edges, so the true "fewest patches" problem is a
+    minimum LABEL cut (NP-hard); the edge min-cut is only an approximation of it.
+    CVEs on the cut come first (most cut edges first), then the rest by CVSS.
+    """
+    G = build_graph(data)
+    for u, v, d in G.edges(data=True):
+        d["capacity"] = len(d["ids"])
+    for s in data["entry_points"]:
+        G.add_edge("_SRC", s)  # no capacity attribute = infinite
+    for t in data["targets"]:
+        G.add_edge(t, "_SNK")
+    _, (reach, _) = nx.minimum_cut(G, "_SRC", "_SNK")
+    count = {}
+    for u in reach:
+        for v in G.successors(u):
+            if v not in reach and v != "_SNK" and u != "_SRC":
+                for i in G[u][v]["ids"]:
+                    c = data["edges"][i]["cve"]
+                    count[c] = count.get(c, 0) + 1
+    first = sorted(count, key=lambda c: (-count[c], c))
+    return _then_rest(data, paths, first)
+
+
+def rank_chokepoint(data, paths):
+    """Chokepoint baseline: CVEs on the most central edges first (edge betweenness, summed per CVE).
+
+    Needs no path enumeration, so it scales to big graphs.
+    """
+    G = build_graph(data)
+    score = {}
+    for (u, v), b in nx.edge_betweenness_centrality(G).items():
+        for i in G[u][v]["ids"]:
+            c = data["edges"][i]["cve"]
+            score[c] = score.get(c, 0) + b
+    return sorted((r["cve"] for r in cve_table(data, paths)), key=lambda c: (-score.get(c, 0), c))
+
+
+def best_subset_ilp(data, paths, k):
+    """Exact optimum by integer programming (PuLP + HiGHS): best patch set of total cost <= k.
+
+    Model (a weighted path cover): x_c = 1 if CVE c is patched; a hop is closed only if
+    ALL its CVEs are patched; a path is closed if ANY hop is closed. Maximise the
+    unpatched weight (criticality x probability) of closed paths.
+    Scope: exact for the path-sum risk when every hop has one CVE. With several CVEs per
+    hop a partly patched hop only gets weaker, which this linear model ignores; and it
+    cannot optimise Monte Carlo risk. Returns (patch list, remaining weighted risk).
+    """
+    import pulp
+    edges, crit, cost = data["edges"], data["targets"], cve_costs(data)
+    cves = sorted({edges[i]["cve"] for p in paths for i in p["edge_ids"]})
+    prob = pulp.LpProblem("patch", pulp.LpMaximize)
+    x = {c: prob.add_variable(f"x_{n}", cat="Binary") for n, c in enumerate(cves)}
+    hop_var, y = {}, []
+    for pi, p in enumerate(paths):
+        zs = []
+        for h in p["hops"]:
+            key = frozenset(edges[i]["cve"] for i in h)
+            if key not in hop_var:
+                z = hop_var[key] = prob.add_variable(f"z_{len(hop_var)}", lowBound=0, upBound=1)
+                for c in key:
+                    prob += z <= x[c]
+            zs.append(hop_var[key])
+        yp = prob.add_variable(f"y_{pi}", lowBound=0, upBound=1)
+        prob += yp <= pulp.lpSum(zs)
+        y.append((yp, crit[p["target"]] * path_probability(p, edges)))
+    prob += pulp.lpSum(w * yp for yp, w in y)
+    prob += pulp.lpSum(cost[c] * x[c] for c in cves) <= k
+    prob.solve(pulp.HiGHS(msg=False))
+    chosen = [c for c in cves if x[c].value() > 0.5]
+    return chosen, weighted_risk(data, paths, frozenset(chosen))
 
 
 def best_subset(data, paths, k):

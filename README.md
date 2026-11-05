@@ -80,3 +80,9 @@ python src/generate_network.py                 # data/generated/net_{20,50,100}_
 python src/generate_network.py --sizes 30 --seeds 0 1 2
 ```
 Seeded and SYNTHETIC (CVE ids are fake `CVE-9999-*`). Zones external -> dmz -> internal -> restricted with lateral edges, a shared CVE pool (popular CVEs label many edges), dead-end hosts with CVSS 9-10 CVEs that lead nowhere, and EPSS skewed towards 0.
+
+## Strategies and scaling (Phase 4)
+All strategies in `src/attack_graph.py` return a full patch ordering:
+`rank_disruption` (greedy, ours), `rank_cost_aware` (risk removed per unit `cost`), `rank_mincut` (CVEs on a minimum edge cut; only approximates the NP-hard minimum label cut), `rank_chokepoint` (edge betweenness per CVE), plus `rank_cvss`, `rank_epss`, `rank_random`.
+Exact checks: `best_subset` (brute force, true path-sum risk) and `best_subset_ilp` (PuLP + HiGHS). The ILP is an exact weighted path cover; it equals brute force when each hop has one CVE, but it ignores the partial weakening of multi-CVE hops, so on generated networks the greedy gap is measured with brute force.
+Scaling: `all_attack_paths(data, cutoff=6, max_paths=...)` caps path length and count (warning printed). On the 100-host generated network: 411 paths, enumeration 0.03 s, greedy 0.5 s (measured on this machine, numbers will vary).
