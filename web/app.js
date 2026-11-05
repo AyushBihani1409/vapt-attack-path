@@ -108,7 +108,7 @@
       cur = Math.max(0, Math.min(xs.length - 1, i));
       const x = X(xs[cur]); cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
       const rows = series.map((s) => { const p = s.pts[cur];
-        const band = p.lo !== undefined ? ` <span style="opacity:.7">${f1(p.lo)}–${f1(p.hi)}</span>` : "";
+        const band = p.lo !== undefined ? ` <span class="tip-range">${f1(p.lo)} to ${f1(p.hi)}</span>` : "";
         return `${esc(name(s.key))} <b>${f1(p.y)}${opts.unit}</b>${band}`; }).join("<br>");
       const r = svg.getBoundingClientRect();
       showTip(`${esc(opts.xTitle)} <b>${xs[cur]}</b><br>${rows}`, cx ?? r.left + (x / W) * r.width, cy ?? r.top + 24);
@@ -139,10 +139,10 @@
     const clean = base.filter((r) => r.disruption_losses === 0 && r.sign_test_p < 0.05);
     const mixed = base.filter((r) => r.disruption_losses > 0 && r.sign_test_p < 0.05 && r.auc_mean > ours.auc_mean);
     const not = base.filter((r) => !(r.sign_test_p < 0.05 && r.auc_mean > ours.auc_mean));
-    const list = (rs) => rs.map((r) => `${bare(r.strategy)} ${r.disruption_wins}–${r.disruption_losses}`).join(", ");
+    const list = (rs) => rs.map((r) => `${bare(r.strategy)} ${r.disruption_wins} of ${r.disruption_wins + r.disruption_losses}`).join(", ");
     let t = `Across ${n} networks of ${size} hosts, path disruption left less Monte Carlo risk than `;
     t += not.length ? `${base.length - not.length} of ${base.length} baselines` : "every baseline";
-    t += `. Paired wins–losses: ${list(clean.concat(mixed))}`;
+    t += `. Paired networks won: ${list(clean.concat(mixed))}`;
     t += ` (sign test, largest p = ${pval(Math.max(...clean.concat(mixed).map((r) => r.sign_test_p)))})`;
     if (not.length) t += `. No significant win over ${not.map((r) => bare(r.strategy)).join(", ")}`;
     return t;
@@ -216,7 +216,7 @@
       const cut = h.cves.every((c) => patched.has(c.cve));
       const idle = !cut && !live.has(h.src);  // still exploitable, but the attacker cannot get to its start
       const state = cut ? "closed by patching" : idle ? "open, but its source is cut off" : "open";
-      const g = el("g", { class: "hop", tabindex: 0, role: "button",
+      const g = el("g", { class: "hop", tabindex: 0, role: "button", "data-src": h.src, "data-dst": h.dst,
         "aria-label": `${h.src} to ${h.dst}: ${h.cves.map((c) => c.cve + (patched.has(c.cve) ? " patched" : "")).join(", ")}; ${state}` }, gEdges);
       const d = `M${a[0]},${a[1]} L${b[0]},${b[1]}`;
       el("path", { class: "edge" + (cut ? " cut" : idle ? " idle" : ""), d, "marker-end": cut ? "" : `url(#${idle ? "arrow-idle" : "arrow"})` }, g);
@@ -240,7 +240,7 @@
       const [x, y] = P(n), entry = ds.entry.includes(n), target = n in ds.targets, reach = live.has(n);
       const cls = entry ? "entry" : target ? (reach ? "jewel" : "safe") : reach ? "host" : "lost";
       const state = entry ? "attacker start" : target ? (reach ? `crown jewel worth ${ds.targets[n]}, reachable` : `crown jewel worth ${ds.targets[n]}, safe`) : reach ? "reachable" : "cut off";
-      const g = el("g", { class: "node " + cls, tabindex: 0, role: "button", "aria-label": `${n}, ${zoneName(hosts[n].zone)}, ${state}` }, gNodes);
+      const g = el("g", { class: "node " + cls, tabindex: 0, role: "button", "data-node": n, "aria-label": `${n}, ${zoneName(hosts[n].zone)}, ${state}` }, gNodes);
       if (target) el("circle", { class: "ring", cx: x, cy: y, r: radius(n) + 6 }, g);
       el("circle", { class: "dot", cx: x, cy: y, r: radius(n) }, g);
       el("text", { x, y: y + radius(n) + (target ? 22 : 16), "text-anchor": "middle" }, g).textContent = n;
@@ -256,7 +256,7 @@
   }
   function hopTip(h, patched) {
     return `${esc(h.src)} → ${esc(h.dst)}<br>` + h.cves.map((c) =>
-      `<b>${esc(c.cve)}</b> CVSS ${c.cvss} · EPSS ${c.epss.toFixed(2)}${c.kev ? " · KEV" : ""}${patched.has(c.cve) ? " · patched" : ""}`).join("<br>");
+      `<b>${esc(c.cve)}</b> CVSS ${c.cvss}, EPSS ${c.epss.toFixed(2)}${c.kev ? ", in KEV" : ""}${patched.has(c.cve) ? ", patched" : ""}`).join("<br>");
   }
   function selectHop(h, patched, g) {
     document.querySelectorAll("#graph g.hop.sel").forEach((x) => x.classList.remove("sel")); g.classList.add("sel");
@@ -323,8 +323,8 @@
     lineChart($("exp-chart"), $("exp-table"), Object.keys(cur).map((s) => ({ key: s, pts: cur[s].map((p) => ({ x: p.k, y: p.mean, lo: p.lo, hi: p.hi })) })),
       { yMax: 100, xTitle: "Patches applied", yTitle: "Monte Carlo risk left (%)", unit: "%" });
     const rows = summaryRows(size);
-    $("exp-summary").innerHTML = `<caption class="sr-only">Summary for ${size} hosts</caption><thead><tr><th>Strategy</th><th class="num">AUC ± 95% CI</th><th class="num">k50</th><th class="num">k90</th><th class="num">Ours W–L</th></tr></thead><tbody>`
-      + rows.map((r) => `<tr class="${r.strategy === "disruption" ? "ours" : ""}"><td>${esc(bare(r.strategy))}</td><td class="num">${f1(r.auc_mean)} ± ${f1(r.auc_ci95)}</td><td class="num">${kCell(r.median_k50)}</td><td class="num">${kCell(r.median_k90)}</td><td class="num">${r.strategy === "disruption" ? "" : `${r.disruption_wins}–${r.disruption_losses}`}</td></tr>`).join("") + "</tbody>";
+    $("exp-summary").innerHTML = `<caption class="sr-only">Summary for ${size} hosts</caption><thead><tr><th>Strategy</th><th class="num">AUC ± 95% CI</th><th class="num">k50</th><th class="num">k90</th><th class="num">Ours won</th></tr></thead><tbody>`
+      + rows.map((r) => `<tr class="${r.strategy === "disruption" ? "ours" : ""}"><td>${esc(bare(r.strategy))}</td><td class="num">${f1(r.auc_mean)} ± ${f1(r.auc_ci95)}</td><td class="num">${kCell(r.median_k50)}</td><td class="num">${kCell(r.median_k90)}</td><td class="num">${r.strategy === "disruption" ? "" : `${r.disruption_wins} of ${r.disruption_wins + r.disruption_losses}`}</td></tr>`).join("") + "</tbody>";
     $("exp-verdict").textContent = verdictText(size);
     $("exp-timing").textContent = `${(E.timing[size] || "").replace(/\.$/, "")}. AUC is the mean risk left over the ${K}-patch budget, lower is better; k50 and k90 are the patches needed to cut risk by 50% and 90%`;
   }
@@ -347,7 +347,7 @@
     const sens = E.sensitivity.map(parseSens), cols = [...new Set(sens.flatMap((r) => Object.keys(r.cells)))];
     $("sens").innerHTML = `<caption class="sr-only">Sensitivity at 50 hosts</caption><thead><tr><th>Setting</th>${cols.map((c) => `<th class="num">vs ${esc(bare(c))}</th>`).join("")}</tr></thead><tbody>`
       + sens.map((r) => `<tr><td>${esc(r.setting[0].toUpperCase() + r.setting.slice(1))}</td>${cols.map((c) => { const x = r.cells[c];
-        return x ? `<td class="num${x.win ? "" : " neg"}" title="p = ${pval(x.p)}">${signed(x.d)} · ${x.w}–${x.l}</td>` : "<td></td>"; }).join("")}</tr>`).join("") + "</tbody>";
+        return x ? `<td class="num${x.win ? "" : " neg"}" title="p = ${pval(x.p)}">${signed(x.d)} <span class="muted">(${x.w} of ${x.w + x.l})</span></td>` : "<td></td>"; }).join("")}</tr>`).join("") + "</tbody>";
 
     $("gap").textContent = E.gap.replace(/\.$/, "");
     // where it does not win: individual losses, the closest baseline per size, and the short-cutoff case
@@ -371,6 +371,69 @@
       + R.msf.map((m) => `<tr><td class="mono">${esc(m.cve)}</td><td>${yes(m.kev) ? '<span class="badge">KEV</span>' : '<span class="muted">no</span>'}</td><td class="num">${m.exploit_modules}</td><td>${m.best_rank ? esc(m.best_rank) : '<span class="muted">none</span>'}</td><td>${yes(m.has_check) ? "yes" : '<span class="muted">no</span>'}</td><td class="small">${esc(String(m.hops).replace(/->/g, " → ").replace(/;/g, ","))}</td></tr>`).join("") + "</tbody>";
   }
 
+  /* ---------------- replay: the attack spreads, then the plan closes it ----------------
+     An explainer the page plays from its own data (after Prompt Motion's scene-by-scene
+     explainers). Each step is a state change the user can stop at any time; with reduced
+     motion the states still change, without the fades. */
+  const replayBtn = $("replay"), say = (t) => { $("replay-status").textContent = t; };
+  let timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  function stopReplay(message) {
+    timers.forEach(clearTimeout); timers = [];
+    replayBtn.setAttribute("aria-pressed", "false");
+    replayBtn.querySelector("span").textContent = "Replay the attack";
+    if (message) say(message);
+  }
+  function replay() {
+    if (replayBtn.getAttribute("aria-pressed") === "true") { stopReplay("Replay stopped"); return; }
+    replayBtn.setAttribute("aria-pressed", "true");
+    replayBtn.querySelector("span").textContent = "Stop";
+    budget = 0; $("budget").value = 0; updateBudget(); syncUrl();
+
+    // layers of the attacker's spread from the entry points, breadth first, before any patch
+    const open = hopsOf(ds), layers = [new Set(ds.entry)], seen = new Set(ds.entry);
+    for (;;) {
+      const next = new Set();
+      open.forEach((h) => { if (layers[layers.length - 1].has(h.src) && !seen.has(h.dst)) next.add(h.dst); });
+      if (!next.size) break;
+      next.forEach((n) => seen.add(n)); layers.push(next);
+    }
+    const svg = $("graph");
+    svg.querySelectorAll(".node, g.hop").forEach((e) => e.classList.add("dim"));
+    const reached = new Set();
+    layers.forEach((layer, i) => later(250 + i * 650, () => {
+      layer.forEach((n) => reached.add(n));
+      svg.querySelectorAll(".node").forEach((e) => { if (layer.has(e.dataset.node)) e.classList.remove("dim"); });
+      svg.querySelectorAll("g.hop").forEach((e) => { if (reached.has(e.dataset.src) && reached.has(e.dataset.dst)) e.classList.remove("dim"); });
+      const jewels = [...layer].filter((n) => n in ds.targets);
+      say(i === 0 ? `The attacker starts at ${[...layer].join(", ")}`
+        : `Step ${i}: the attacker reaches ${[...layer].join(", ")}${jewels.length ? `, including crown jewel ${jewels.join(" and ")}` : ""}`);
+    }));
+
+    // then the plan, one patch at a time: the hops it closes fade first, then the graph settles
+    const t0 = 250 + layers.length * 650 + 500;
+    ds.plan.forEach((row, i) => {
+      const at = t0 + i * 1400;
+      later(at, () => {
+        const done = new Set(ds.plan.slice(0, i + 1).map((r) => r.cve));
+        open.forEach((h) => {
+          if (h.cves.every((c) => done.has(c.cve))) {
+            svg.querySelectorAll(`g.hop[data-src="${CSS.escape(h.src)}"][data-dst="${CSS.escape(h.dst)}"]`).forEach((e) => e.classList.add("closing"));
+          }
+        });
+      });
+      later(at + 450, () => {
+        budget = i + 1; $("budget").value = budget; updateBudget(); syncUrl();
+        say(`Patch ${row.step}: ${row.cve} closes ${row.paths_closed} attack path${row.paths_closed === 1 ? "" : "s"}; path risk left ${f1(row.risk_left_pct)}%`);
+      });
+    });
+    later(t0 + ds.plan.length * 1400 + 300, () => {
+      const last = ds.plan[ds.plan.length - 1];
+      stopReplay(`Replay finished: ${ds.plan.length} patches leave ${f1(last.risk_left_pct)}% of path risk`);
+    });
+  }
+  replayBtn.addEventListener("click", replay);
+
   /* ---------------- theme and nav ---------------- */
   function isDark() { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function syncThemeLabel() { $("theme-btn").setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme"); }
@@ -380,7 +443,7 @@
     syncThemeLabel(); redraw();
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
-  function redraw() { updateBudget(); planChart(); const s = document.querySelector('input[name="size"]:checked'); if (s) experiments(s.value); }
+  function redraw() { stopReplay(); updateBudget(); planChart(); const s = document.querySelector('input[name="size"]:checked'); if (s) experiments(s.value); }
   const links = [...document.querySelectorAll(".nav a")];
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
@@ -395,7 +458,8 @@
   if (R.datasets.some((d) => d.id === q.get("net"))) ds = R.datasets.find((d) => d.id === q.get("net"));
   budget = Math.max(0, parseInt(q.get("k"), 10) || 0);
   const syncUrl = () => history.replaceState(null, "", `?net=${ds.id}&k=${budget}${location.hash}`);
-  segmented($("dataset-picker"), "dataset", R.datasets.map((d) => [d.id, d.label]), ds.id, (id) => { setDataset(id); syncUrl(); });
-  $("budget").addEventListener("input", (e) => { budget = +e.target.value; updateBudget(); syncUrl(); });
+  segmented($("dataset-picker"), "dataset", R.datasets.map((d) => [d.id, d.label]), ds.id, (id) => { stopReplay(); setDataset(id); syncUrl(); });
+  $("budget").addEventListener("input", (e) => { stopReplay(); budget = +e.target.value; updateBudget(); syncUrl(); });
+  replayBtn.disabled = !ds.plan.length;
   overview(); setDataset(ds.id); experimentsStatic(); exploits(); syncThemeLabel();
 })();

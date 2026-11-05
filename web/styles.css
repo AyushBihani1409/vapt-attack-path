@@ -1,3 +1,7 @@
+/* Hallmark · checked: 2026-11-05 · genre: modern-minimal (inferred) · scope: app
+ * floor: 0 FAIL · fixed: 15 (19, 20, 24b, 26a, 26b, 34, 41, 48, 54, 56, 63, 64, 72, 75, kept [hidden]) · structural: app scope, none printed
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · answered F25 · on phones the plan table pins its step and patch columns while its other six columns scroll sideways */
 /* Results site. Direction (unslop pass): exact, sober, forensic. An analyst redlining a network
    diagram on the night shift: ink neutrals, one signal-orange accent, colour reserved for the
    attack graph and the experiments chart. Signature: a patched CVE is struck through.
@@ -17,6 +21,9 @@
   /* chart and graph steps: ours = accent, baselines = neutral steps told apart by dash */
   --s-1: #4b5565; --s-2: #6b7487; --s-3: #8a93a6; --s-4: #a3abbb;
   --shadow: 0 1px 2px rgb(0 0 0 / .05);
+  --lift: 0 1px 2px rgb(0 0 0 / .08);
+  --hl: rgb(255 255 255 / .06);
+  --shadow-float: 0 8px 24px rgb(0 0 0 / .12);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --mono: "Fira Code", ui-monospace, Consolas, monospace;
   --sans: "Fira Sans", system-ui, "Segoe UI", Roboto, sans-serif;
@@ -43,9 +50,9 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin: 0; background: var(--bg); color: var(--text-1); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
-h1, h2, h3 { color: var(--text-1); margin: 0; font-weight: 500; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text-1); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { color: var(--text-1); margin: 0; font-weight: 500; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem); line-height: 1.06; letter-spacing: -.02em; max-width: 22ch; font-weight: 400; }
 h2 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.01em; }
 h3 { font-size: .9375rem; line-height: 1.4; }
@@ -53,7 +60,10 @@ p { margin: 0; }
 ul { margin: 0; padding-left: 20px; }
 li + li { margin-top: 8px; }
 a { color: var(--accent-ink); text-underline-offset: 2px; }
-code, .mono { font-family: var(--mono); font-size: .875em; }
+code, .mono { font-family: var(--mono); font-size: max(11px, .875em); }
+[hidden] { display: none !important; }
+/* screen-reader text stays inside the box that holds it, never past the page edge */
+table.data td, table.data th, .stats dd, .detail p, .detail td { position: relative; }
 b, strong { font-weight: 500; color: var(--text-1); }
 .table-scroll { overflow-x: auto; margin: 12px -20px -20px; }
 .table-scroll.flush { margin: -20px -20px 16px; }
@@ -80,7 +90,7 @@ nav { flex: 1 1 auto; min-width: 0; }
 .nav li + li { margin: 0; }
 .nav a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--text-2); text-decoration: none; font-weight: 500; font-size: .875rem; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
 .nav a:hover { color: var(--text-1); background: var(--raised); }
-.nav a.active { color: var(--text-1); background: var(--raised); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+.nav a.active { color: var(--text-1); background: var(--raised); box-shadow: inset 0 1px 0 var(--hl); }
 .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--card); color: var(--text-2); border-radius: 8px; cursor: pointer; flex: none; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
 .icon-btn:hover { background: var(--raised); color: var(--text-1); }
 .icon-btn:active { transform: scale(.97); }
@@ -88,13 +98,12 @@ nav { flex: 1 1 auto; min-width: 0; }
 /* ---------- sections ---------- */
 section { padding: 64px 0 16px; }
 section + section { border-top: 1px solid var(--line); margin-top: 48px; }
-.eyebrow { font-family: var(--mono); font-size: .8125rem; color: var(--text-3); margin-bottom: 16px; }
 .lede { font-size: 1.125rem; line-height: 1.6; max-width: 36rem; color: var(--text-2); margin-top: 20px; }
 .section-head { display: grid; gap: 8px; margin-bottom: 24px; }
 .section-head p { color: var(--text-2); max-width: 44rem; }
 .note { color: var(--text-3); font-size: .8125rem; margin-top: 12px; }
 
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); margin: 0; min-width: 0; }
+.card { background: var(--card); color: var(--text-1); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); margin: 0; min-width: 0; }
 .card h3 + * { margin-top: 12px; }
 .card h3 ~ h3 { margin-top: 24px; }
 .grid-2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
@@ -129,7 +138,7 @@ legend, .slider label { font-size: .8125rem; color: var(--text-2); padding: 0; m
 .segmented input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
 .segmented span { display: flex; align-items: center; padding: 8px 12px; min-height: 36px; border-radius: 6px; color: var(--text-2); font-size: .875rem; font-weight: 500; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
 .segmented label:hover span { color: var(--text-1); }
-.segmented input:checked + span { background: var(--card); color: var(--text-1); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 1px 0 rgb(255 255 255 / .06); }
+.segmented input:checked + span { background: var(--card); color: var(--text-1); box-shadow: var(--lift), inset 0 1px 0 var(--hl); }
 .segmented input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .segmented.small span { padding: 4px 8px; min-height: 28px; font-size: .8125rem; }
 .slider { flex: 1 1 280px; display: flex; flex-direction: column; }
@@ -146,7 +155,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); curs
 #graph .edge.cut { stroke: var(--text-3); stroke-dasharray: 4 4; opacity: .35; }
 #graph .edge-hit { stroke: transparent; stroke-width: 14; fill: none; cursor: pointer; }
 #graph g.hop:hover .edge, #graph g.hop:focus .edge, #graph g.hop.sel .edge { stroke: var(--text-1); opacity: 1; stroke-width: 2.5; }
-#graph g.hop:focus { outline: none; }
+#graph g.hop:focus-visible, #graph .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #graph .node { cursor: pointer; }
 #graph .node .dot { stroke-width: 1.5; transition: fill 150ms var(--ease), opacity 150ms var(--ease); }
 #graph .node.host .dot { fill: var(--raised); stroke: var(--text-2); }
@@ -158,10 +167,9 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); curs
 #graph .node.safe .ring { fill: none; stroke: var(--positive); stroke-width: 1.5; opacity: .45; }
 #graph .node text { font: 500 12px var(--sans); fill: var(--text-1); paint-order: stroke; stroke: var(--card); stroke-width: 4px; pointer-events: none; }
 #graph .node.lost text { fill: var(--text-3); }
-#graph .node:focus { outline: none; }
 #graph .node:focus .dot, #graph .node:hover .dot { stroke: var(--text-1); stroke-width: 2.5; }
-#graph .zone-label { font: 400 12px var(--mono); fill: var(--text-3); }
-#graph .elabel { font: 500 10px var(--mono); fill: var(--text-3); pointer-events: none; paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+#graph .zone-label { font: 400 12px var(--sans); fill: var(--text-3); }
+#graph .elabel { font: 500 11px var(--sans); fill: var(--text-3); pointer-events: none; paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
 #graph .elabel.patched { text-decoration: line-through; fill: var(--text-3); opacity: .8; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 8px 12px 4px; font-size: .8125rem; color: var(--text-2); }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
@@ -195,14 +203,14 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); curs
 .detail table { width: 100%; border-collapse: collapse; }
 .detail td { padding: 4px 0; border-bottom: 1px solid var(--line); }
 .detail td + td { padding-left: 8px; }
-.badge { display: inline-block; font: 500 .75rem/1 var(--mono); padding: 4px 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); white-space: nowrap; }
+.badge { display: inline-block; font: 500 .75rem/1 var(--sans); padding: 4px 8px; border-radius: 4px; background: var(--raised); color: var(--text-2); white-space: nowrap; }
 
 /* ---------- tables ---------- */
 .table-card { overflow-x: auto; padding: 0; }
 table.data { width: 100%; border-collapse: collapse; font-size: .875rem; }
 table.data th, table.data td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.data tr:last-child td { border-bottom: 0; }
-table.data th { font-size: .8125rem; color: var(--text-3); font-weight: 400; background: var(--card); position: sticky; top: 0; }
+table.data th { font-size: .8125rem; color: var(--text-3); font-weight: 400; background: var(--card); }
 table.data td.num, table.data th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
 table.data td.mono { white-space: nowrap; }
 table.data tbody tr { transition: background-color 150ms var(--ease); }
@@ -232,7 +240,7 @@ figcaption { font-weight: 500; color: var(--text-1); font-size: .9375rem; }
 .chart .dlabel.ours { font-weight: 500; }
 .chart .cross { stroke: var(--text-3); stroke-dasharray: 2 4; }
 .chart svg:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
-.tip { position: fixed; z-index: 90; pointer-events: none; background: var(--text-1); color: var(--bg); font-size: .8125rem; line-height: 1.5; padding: 8px 12px; border-radius: 8px; max-width: 300px; box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
+.tip { position: fixed; z-index: 90; pointer-events: none; background: var(--text-1); color: var(--bg); font-size: .8125rem; line-height: 1.5; padding: 8px 12px; border-radius: 8px; max-width: 300px; box-shadow: var(--shadow-float); }
 .tip b { font-family: var(--mono); font-weight: 500; }
 
 .footer { color: var(--text-3); font-size: .8125rem; padding-top: 32px; padding-bottom: 48px; border-top: 1px solid var(--line); margin-top: 64px; display: grid; gap: 8px; }
@@ -250,3 +258,33 @@ figcaption { font-weight: 500; color: var(--text-1); font-size: .9375rem; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 #exp-timing { margin-top: 12px; }
+
+/* ---------- replay control: one secondary button, all eight states ---------- */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text-1); font: 500 .875rem/1 var(--sans); cursor: pointer; white-space: nowrap; position: relative; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease); }
+.btn::after { content: ""; position: absolute; inset: -2px; }  /* 44px hit target around a 40px control */
+.btn svg { color: var(--text-2); }
+.btn:hover { background: var(--raised); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn[aria-pressed="true"] { border-color: var(--accent); }
+.btn[aria-pressed="true"] svg { color: var(--accent-ink); }
+.btn:disabled { opacity: .5; cursor: not-allowed; background: var(--card); transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+input[type=range]:disabled, .segmented input:disabled + span { opacity: .5; cursor: not-allowed; }
+
+/* ---------- replay states: the attacker spreads, then each patch closes its hops ---------- */
+#graph .node, #graph g.hop { transition: opacity 300ms var(--ease); }
+#graph .dim { opacity: .12; }
+#graph g.hop.closing .edge { opacity: .15; }
+#graph .node.hit .dot { stroke: var(--accent); stroke-width: 2.5; }
+.tip-range { opacity: .7; }
+
+/* narrow screens: the plan table keeps its step and patch columns in view while the rest scrolls */
+@media (max-width: 720px) {
+  #plan-table th:nth-child(-n+2), #plan-table td:nth-child(-n+2) { position: sticky; background: var(--card); z-index: 1; }
+  #plan-table th:first-child, #plan-table td:first-child { left: 0; min-width: 56px; }
+  #plan-table th:nth-child(2), #plan-table td:nth-child(2) { left: 56px; box-shadow: 1px 0 0 var(--line); }
+}
+
+/* the data table behind each chart takes no space until its panel opens */
+details:not([open]) > div { display: none; }

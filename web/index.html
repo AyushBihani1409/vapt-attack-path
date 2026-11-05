@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attack-Path Disruption</title>
   <meta name="description" content="Risk-aware vulnerability remediation by attack-path disruption: results explorer.">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script>
     // apply the saved theme before first paint (no flash); storage may be blocked, so guard it
@@ -43,7 +44,6 @@
 
     <!-- 1. OVERVIEW -->
     <section id="overview" aria-labelledby="h-overview">
-      <p class="eyebrow">VAPT course project · risk-aware vulnerability remediation</p>
       <h1 id="h-overview">Patch the CVEs that break the most attack paths, not just the highest scores</h1>
       <p class="lede">An edge <code>A → B</code> means an attacker on A can compromise B with one CVE. One CVE can label many edges, so one patch can close many routes to the crown jewels. A greedy path-disruption order is compared with CVSS-first, EPSS-first, random, min-cut and chokepoint orders at the same patch budget.</p>
       <div class="kpis" id="kpis" aria-live="polite"></div>
@@ -60,6 +60,10 @@
         <fieldset class="segmented" id="dataset-picker">
           <legend>Network</legend>
         </fieldset>
+        <button type="button" class="btn" id="replay" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg>
+          <span>Replay the attack</span>
+        </button>
         <div class="slider">
           <label for="budget">Patches applied (path-disruption order): <output id="budget-out">0</output></label>
           <input type="range" id="budget" min="0" max="0" value="0" step="1">
@@ -73,6 +77,7 @@
         <aside class="card side" aria-label="Details">
           <h3>At this budget</h3>
           <dl class="stats" id="budget-stats"></dl>
+          <p class="sr-only" id="replay-status" role="status" aria-live="polite"></p>
           <h3>Same budget, other orders</h3>
           <div id="budget-compare"></div>
           <h3>Selected</h3>
@@ -129,7 +134,7 @@
       <div class="grid-2">
         <div class="card">
           <h3>Sensitivity at 50 hosts</h3>
-          <p class="muted small">AUC difference in points (negative = ours lower, better) and paired wins–losses</p>
+          <p class="muted small">AUC difference in points (negative = ours lower, better) and how many paired networks ours won</p>
           <div class="table-scroll"><table class="data" id="sens"><caption class="sr-only">Sensitivity analysis</caption></table></div>
         </div>
         <div class="card">
@@ -145,7 +150,7 @@
     <section id="exploits" aria-labelledby="h-msf">
       <div class="section-head">
         <h2 id="h-msf">Public exploit evidence (Metasploit catalogue)</h2>
-        <p>Read-only match of the sample network's CVEs against Metasploit's public module catalogue. Nothing was run against any host. A module shows that an exploit exists, not that the edge works in a given network.</p>
+        <p>Read-only match of the sample network’s CVEs against Metasploit’s public module catalogue. Nothing was run against any host. A module shows that an exploit exists, not that the edge works in a given network.</p>
       </div>
       <div class="card table-card"><table class="data" id="msf-table"><caption class="sr-only">Metasploit modules per CVE</caption></table></div>
     </section>
@@ -187,6 +192,7 @@
   </main>
 
   <footer class="wrap footer">
+    <p>A VAPT course project on risk-aware vulnerability remediation.</p>
     <p>Every number on this page is read from <code>results/</code> by <code>src/export_web_data.py</code>. <span id="generated"></span></p>
     <p>Defensive project. Scan or test only machines you own or are authorised to test.</p>
   </footer>
