@@ -52,9 +52,10 @@ def main():
         new_cvss = real[e["cve"]]["cvss"]
         new_epss = real[e["cve"]]["epss"]
         new_kev = (e["cve"] in kev) if kev is not None else e["kev"]
-        f = lambda v: "n/a" if v is None else f"{v:.2f}"
-        print(f"{e['cve']:<16}{old[0]:>7.1f}>{('n/a' if new_cvss is None else f'{new_cvss:.1f}'):<6}"
-              f"{old[1]:>8.2f}>{f(new_epss):<6}{str(old[2])[0]:>7}>{str(new_kev)[0]:<4}")
+        cvss_txt = "n/a" if new_cvss is None else f"{new_cvss:.1f}"
+        epss_txt = "n/a" if new_epss is None else f"{new_epss:.2f}"
+        print(f"{e['cve']:<16}{old[0]:>7.1f}>{cvss_txt:<6}"
+              f"{old[1]:>8.2f}>{epss_txt:<6}{str(old[2])[0]:>7}>{str(new_kev)[0]:<4}")
 
     for e in data["edges"]:  # write real values (fallback to old value only when missing)
         r = real[e["cve"]]

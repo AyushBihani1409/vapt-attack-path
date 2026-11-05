@@ -18,5 +18,11 @@ Defensive project. Only scan or test machines the student owns or has written pe
 - `src/attack_graph.py`: graph, paths, risk, Monte Carlo, strategies.
 - `src/run_demo.py`: end-to-end demo and charts (`--data <path>`).
 - `src/enrich.py`, `src/enrich_network.py`: NVD/EPSS/KEV fetch + cache, writes `data/network_enriched.json`.
-- `data/network.json`: sample network (CVE ids real; CVSS/EPSS/KEV values are illustrative until Phase 1).
-- `results/`: generated output.
+- `src/scan_parser.py`: Nmap vulners XML + `data/topology.json` -> `data/network_scan.json`.
+- `src/generate_network.py`: seeded synthetic networks -> `data/generated/`.
+- `src/experiments.py`: many-network comparison, statistics, sensitivity -> `results/experiments*`.
+- `src/report.py`: remediation report (Markdown) and offline interactive graph (pyvis).
+- `src/msf_check.py`: read-only Metasploit catalogue cross-check (never touches a host).
+- `run_all.py`: whole pipeline in one command; `tasks.md`: common commands.
+- `data/network.json`: frozen sample network and test fixture (CVE ids real; CVSS/EPSS/KEV illustrative).
+- `results/`: generated output. Never edit by hand.

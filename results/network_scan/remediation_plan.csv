@@ -1,8 +1,8 @@
-step,cve,cvss,hops_fixed,paths_closed,risk_left_pct
-1,CVE-2012-2122,5.1,jump->db; app1->db; filesrv->db; printsrv->db; dc->db; 10.0.2.99->db,312,25.6
-2,CVE-2019-0708,9.8,jump->printsrv; app1->printsrv; filesrv->printsrv; 10.0.2.99->printsrv,68,8.9
-3,CVE-2021-3156,7.8,web1->jump; web2->jump; vpn->jump; mail->jump,20,3.9
-4,CVE-2014-6271,9.8,Internet->mail,4,3.0
-5,CVE-2019-11510,10.0,Internet->vpn,4,2.0
-6,CVE-2021-41773,7.5,Internet->web1,4,1.0
-7,CVE-2022-22965,9.8,Internet->web2,4,0.0
+step,cve,cvss,hops_fixed,hosts_affected,paths_closed,risk_removed_pct,risk_left_pct
+1,CVE-2012-2122,5.1,jump->db; app1->db; filesrv->db; printsrv->db; dc->db; 10.0.2.99->db,db,312,74.4,25.6
+2,CVE-2019-0708,9.8,jump->printsrv; app1->printsrv; filesrv->printsrv; 10.0.2.99->printsrv,printsrv,68,16.8,8.9
+3,CVE-2021-3156,7.8,web1->jump; web2->jump; vpn->jump; mail->jump,jump,20,4.9,3.9
+4,CVE-2014-6271,9.8,Internet->mail,mail,4,1.0,3.0
+5,CVE-2019-11510,10.0,Internet->vpn,vpn,4,1.0,2.0
+6,CVE-2021-41773,7.5,Internet->web1,web1,4,1.0,1.0
+7,CVE-2022-22965,9.8,Internet->web2,web2,4,1.0,0.0

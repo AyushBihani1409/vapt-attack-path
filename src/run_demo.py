@@ -7,6 +7,8 @@ Outputs (in results/):
   comparison.png          our method vs CVSS-first vs EPSS-first vs random
   strategy_curves.csv     numbers behind the comparison chart
   remediation_plan.csv    ordered patch list from our method
+  remediation_report.md   the same plan explained in words (generated)
+  network_interactive.html  hover/zoom attack graph (pyvis, works offline)
 """
 
 import argparse
@@ -20,10 +22,24 @@ matplotlib.use("Agg")  # draw to files, no window needed
 import matplotlib.pyplot as plt
 import networkx as nx
 
-from attack_graph import (all_attack_paths, best_subset, build_graph, cve_table, evaluate_order,
-                          load_network, make_samples, mc_compromise, path_probability,
-                          rank_cvss, rank_disruption, rank_epss, rank_random,
-                          surviving_paths, weighted_risk)
+from attack_graph import (
+    all_attack_paths,
+    best_subset,
+    build_graph,
+    cve_table,
+    evaluate_order,
+    load_network,
+    make_samples,
+    mc_compromise,
+    path_probability,
+    rank_cvss,
+    rank_disruption,
+    rank_epss,
+    rank_random,
+    surviving_paths,
+    weighted_risk,
+)
+from report import write_interactive, write_report
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "network.json"
@@ -220,7 +236,7 @@ def main():
     for name in ("disruption", "cvss", "epss"):
         print(f"  {name:<11} " + ", ".join(c.replace("CVE-", "") for c in orders[name][:K_MAX]))
 
-    print(f"\nRisk remaining (% of baseline)  |  attack paths still open  |  Monte Carlo compromise %")
+    print("\nRisk remaining (% of baseline)  |  attack paths still open  |  Monte Carlo compromise %")
     print(f"{'k':>3} | " + " | ".join(f"{n:^22}" for n in ("disruption", "cvss", "epss", "random")))
     for k in range(K_MAX + 1):
         cells = []
@@ -231,7 +247,7 @@ def main():
 
     hr("5. REMEDIATION PLAN (path disruption order)")
     plan_rows = []
-    prev_paths, prev_risk = len(paths), weighted_risk(data, paths)
+    prev_paths, prev_risk = len(paths), 100.0
     print(f"{'#':<3}{'Patch CVE':<18}{'Hops fixed':<30}{'Paths closed':>13}{'Risk left':>11}")
     for k, cve in enumerate(orders["disruption"][:K_MAX], start=1):
         patched = frozenset(orders["disruption"][:k])
@@ -241,8 +257,11 @@ def main():
         cvss = next(e["cvss"] for e in edges if e["cve"] == cve)
         print(f"{k:<3}{cve:<18}{hops[:28]:<30}{prev_paths - n_live:>13}{risk_pct:>10.1f}%")
         plan_rows.append({"step": k, "cve": cve, "cvss": cvss, "hops_fixed": hops,
-                          "paths_closed": prev_paths - n_live, "risk_left_pct": round(risk_pct, 1)})
-        prev_paths = n_live
+                          "hosts_affected": "; ".join(sorted({e["dst"] for e in edges if e["cve"] == cve})),
+                          "paths_closed": prev_paths - n_live,
+                          "risk_removed_pct": round(prev_risk - risk_pct, 1),
+                          "risk_left_pct": round(risk_pct, 1)})
+        prev_paths, prev_risk = n_live, risk_pct
         if n_live == 0:
             print("   -> no attack path to any crown jewel remains.")
             break
@@ -272,6 +291,8 @@ def main():
     draw_network(data, frozenset(orders["disruption"][:K_SHOW]),
                  f"Attack graph - after {K_SHOW} patches chosen by path disruption", "network_after.png")
     draw_comparison(curves, "comparison.png")
+    write_report(data, paths, plan_rows, curves, OUT / "remediation_report.md")
+    write_interactive(data, frozenset(orders["disruption"][:K_SHOW]), OUT / "network_interactive.html")
 
     hr("DONE")
     print(f"Charts and CSVs saved in: {OUT}")

@@ -1,0 +1,16 @@
+cve,hops,kev,exploit_modules,other_modules,best_rank,has_check,modules
+CVE-2012-2122,App1->DB; App2->DB,False,0,1,,False,
+CVE-2014-6271,Mail->Printer,True,8,2,excellent,True,exploit/linux/http/advantech_switch_bash_env_exec | exploit/linux/http/ipfire_bashbug_exec | exploit/multi/ftp/pureftpd_bash_env_exec | exploit/multi/http/apache_mod_cgi_bash_env_exec | exploit/multi/http/cups_bash_env_exec | exploit/osx/local/vmware_bash_function_root | exploit/unix/dhcp/bash_environment | exploit/unix/smtp/qmail_bash_env_exec
+CVE-2017-0144,Jump->FileSrv; HR-PC->FileSrv,True,2,1,great,True,exploit/windows/smb/ms17_010_eternalblue | exploit/windows/smb/smb_doublepulsar_rce
+CVE-2018-7600,Jump->App1; Jump->App2,True,1,0,excellent,True,exploit/unix/webapp/drupal_drupalgeddon2
+CVE-2019-0708,Web1->DevBox,True,1,1,manual,True,exploit/windows/rdp/cve_2019_0708_bluekeep_rce
+CVE-2019-11510,Internet->VPN,True,0,1,,False,
+CVE-2020-0796,FileSrv->DB,False,2,0,good,True,exploit/windows/local/cve_2020_0796_smbghost | exploit/windows/smb/cve_2020_0796_smbghost
+CVE-2020-1472,Jump->DC,False,0,1,,False,
+CVE-2020-1938,Web2->App2,False,0,1,,False,
+CVE-2021-3156,Web1->Jump; Web2->Jump; VPN->Jump,False,1,0,excellent,True,exploit/linux/local/sudo_baron_samedit
+CVE-2021-34527,VPN->HR-PC,False,1,0,normal,True,exploit/windows/dcerpc/cve_2021_1675_printnightmare
+CVE-2021-41773,Internet->Web1,True,1,1,excellent,True,exploit/multi/http/apache_normalize_path_rce
+CVE-2021-42287,FileSrv->DC,False,0,0,,False,
+CVE-2021-44228,Internet->Mail,True,4,1,excellent,True,exploit/linux/http/mobileiron_core_log4shell | exploit/multi/http/log4shell_header_injection | exploit/multi/http/ubiquiti_unifi_log4shell | exploit/multi/http/vmware_vcenter_log4shell
+CVE-2022-22965,Internet->Web2,True,1,0,manual,True,exploit/multi/http/spring_framework_rce_spring4shell

@@ -4,8 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from attack_graph import (all_attack_paths, load_network, path_probability, surviving_paths,
-                          weighted_risk)
+from attack_graph import all_attack_paths, load_network, path_probability, surviving_paths, weighted_risk
 from scan_parser import build_edges, parse_nmap, to_network
 
 DATA = Path(__file__).resolve().parent.parent / "data"

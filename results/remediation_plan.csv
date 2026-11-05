@@ -1,4 +1,4 @@
-step,cve,cvss,hops_fixed,paths_closed,risk_left_pct
-1,CVE-2021-3156,7.8,Web1->Jump; Web2->Jump; VPN->Jump,15,17.0
-2,CVE-2017-0144,8.1,Jump->FileSrv; HR-PC->FileSrv,2,7.2
-3,CVE-2012-2122,5.1,App1->DB; App2->DB,1,0.0
+step,cve,cvss,hops_fixed,hosts_affected,paths_closed,risk_removed_pct,risk_left_pct
+1,CVE-2021-3156,7.8,Web1->Jump; Web2->Jump; VPN->Jump,Jump,15,83.0,17.0
+2,CVE-2017-0144,8.1,Jump->FileSrv; HR-PC->FileSrv,FileSrv,2,9.8,7.2
+3,CVE-2012-2122,5.1,App1->DB; App2->DB,DB,1,7.2,0.0

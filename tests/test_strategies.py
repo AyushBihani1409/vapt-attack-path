@@ -13,9 +13,17 @@ from pathlib import Path
 
 import pytest
 
-from attack_graph import (all_attack_paths, best_subset, best_subset_ilp, load_network,
-                          rank_chokepoint, rank_cost_aware, rank_disruption, rank_mincut,
-                          weighted_risk)
+from attack_graph import (
+    all_attack_paths,
+    best_subset,
+    best_subset_ilp,
+    load_network,
+    rank_chokepoint,
+    rank_cost_aware,
+    rank_disruption,
+    rank_mincut,
+    weighted_risk,
+)
 
 E = [("I", "A", "C1"), ("I", "B", "C2"), ("I", "B", "C6"), ("A", "C", "C3"), ("B", "C", "C3"),
      ("C", "T", "C4"), ("C", "T", "C5"), ("C", "T", "C7")]

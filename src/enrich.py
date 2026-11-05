@@ -32,7 +32,7 @@ def _http_get_json(url, headers=None, retries=4):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.load(resp)
-        except Exception as err:  # network down, 403/429 rate limit, bad JSON ...
+        except Exception:  # network down, 403/429 rate limit, bad JSON ...
             if attempt == retries - 1:
                 raise
             time.sleep(6 * (attempt + 1))
@@ -66,7 +66,7 @@ def _nvd_fetch(cve):
         _last_nvd_call = time.time()
 
 
-def fetch_cvss(cve, refresh=False):
+def fetch_cvss(cve: str, refresh: bool = False) -> tuple[float, str] | None:
     """Return (base_score, version) from NVD, preferring CVSS v4.0 > 3.1 > 3.0 > 2.0, else None."""
     data = _cached(f"nvd_{cve}.json", lambda: _nvd_fetch(cve), refresh)
     vulns = (data or {}).get("vulnerabilities") or []
@@ -81,14 +81,14 @@ def fetch_cvss(cve, refresh=False):
     return None
 
 
-def fetch_epss(cve, refresh=False):
+def fetch_epss(cve: str, refresh: bool = False) -> float | None:
     """Return the EPSS score (0..1) from FIRST, or None if the CVE has no EPSS entry."""
     data = _cached(f"epss_{cve}.json", lambda: _http_get_json(EPSS_URL + urllib.parse.quote(cve)), refresh)
     rows = (data or {}).get("data") or []
     return float(rows[0]["epss"]) if rows else None
 
 
-def load_kev(refresh=False):
+def load_kev(refresh: bool = False) -> set[str] | None:
     """Return the set of CVE ids in the CISA Known Exploited Vulnerabilities catalogue, or None offline."""
     data = _cached("kev.json", lambda: _http_get_json(KEV_URL), refresh)
     if data is None:
@@ -96,7 +96,7 @@ def load_kev(refresh=False):
     return {v["cveID"] for v in data["vulnerabilities"]}
 
 
-def cache_dates():
+def cache_dates() -> list[str]:
     """Dates on which cached files were fetched (to state the data snapshot in reports)."""
     dates = set()
     for f in CACHE.glob("*.json"):

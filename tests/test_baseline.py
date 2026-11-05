@@ -6,8 +6,15 @@ from pathlib import Path
 
 import pytest
 
-from attack_graph import (all_attack_paths, evaluate_order, load_network, make_samples,
-                          rank_cvss, rank_disruption, weighted_risk)
+from attack_graph import (
+    all_attack_paths,
+    evaluate_order,
+    load_network,
+    make_samples,
+    rank_cvss,
+    rank_disruption,
+    weighted_risk,
+)
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "network.json"
 

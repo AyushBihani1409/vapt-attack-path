@@ -34,8 +34,8 @@ def _cve(rng, i, dead_end=False):
     return {"cve": f"CVE-9999-{i:05d}", "cvss": cvss, "epss": epss, "kev": kev}
 
 
-def generate(n_hosts, seed, dead_end_share=0.15, lateral_deg=1.5, pool_ratio=0.5, n_targets=2,
-             target_cves=3):
+def generate(n_hosts: int, seed: int, dead_end_share: float = 0.15, lateral_deg: float = 1.5,
+             pool_ratio: float = 0.5, n_targets: int = 2, target_cves: int = 3) -> dict:
     """Return a network dict in the network.json schema. Same arguments -> identical output."""
     assert n_hosts >= 8, "need at least 8 hosts for 3 zones plus targets"
     rng = random.Random(seed)

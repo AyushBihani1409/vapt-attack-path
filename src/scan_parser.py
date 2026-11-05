@@ -23,7 +23,7 @@ from pathlib import Path
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
 
 
-def parse_nmap(xml_path):
+def parse_nmap(xml_path: str | Path) -> dict:
     """Return {host_name: {"ip": ip, "ports": {port: {"product": str, "cves": {cve: cvss}}}}}.
 
     Only open ports, and only real CVE ids (exploit-db and other vulners ids are dropped).
@@ -57,7 +57,7 @@ def parse_nmap(xml_path):
     return hosts
 
 
-def zone_of(ip, topo):
+def zone_of(ip: str, topo: dict) -> str | None:
     """The zone whose CIDR contains `ip` (None if outside every zone)."""
     addr = ipaddress.ip_address(ip)
     for zone, cidrs in topo["zones"].items():
@@ -66,13 +66,13 @@ def zone_of(ip, topo):
     return None
 
 
-def port_allowed(topo, from_zone, to_zone, port):
+def port_allowed(topo: dict, from_zone: str, to_zone: str, port: int) -> bool:
     """Firewall check: may traffic from `from_zone` reach `port` in `to_zone`?"""
     allowed = topo["reach"].get(from_zone, {}).get(to_zone, [])
     return allowed == "*" or port in allowed
 
 
-def build_edges(hosts, topo):
+def build_edges(hosts: dict, topo: dict) -> list[dict]:
     """Apply the reachability rule. Returns a list of {src, dst, cve, cvss, port} (one per CVE)."""
     zone = {n: zone_of(h["ip"], topo) for n, h in hosts.items()}
     zone.update(topo["entry_points"])  # virtual attacker hosts, e.g. Internet
@@ -90,7 +90,7 @@ def build_edges(hosts, topo):
     return list(edges.values())
 
 
-def layered_positions(names, zone, zone_order):
+def layered_positions(names: list[str], zone: dict, zone_order: list[str]) -> dict:
     """Simple drawing layout: one column per zone, hosts stacked inside the column."""
     pos, cols = {}, {}
     for n in names:
@@ -103,7 +103,7 @@ def layered_positions(names, zone, zone_order):
     return pos
 
 
-def to_network(hosts, topo, enrich=True):
+def to_network(hosts: dict, topo: dict, enrich: bool = True) -> tuple[dict, list[str]]:
     """Assemble a network.json-style dict. Returns (network, list_of_problems)."""
     problems = []
     edges = build_edges(hosts, topo)

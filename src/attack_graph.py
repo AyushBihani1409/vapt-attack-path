@@ -14,28 +14,40 @@ We pick the patches that remove the most risk, instead of just the highest CVSS.
 import json
 import random
 from math import prod
+from pathlib import Path
 
 import networkx as nx
+
+# Plain dicts keep the code easy to read; these names only document what is passed around.
+Network = dict        # the network.json structure (entry_points, targets, hosts, edges)
+AttackPath = dict     # {"nodes", "hops", "edge_ids", "target"}
+CveSet = frozenset    # CVE ids that are patched
 
 
 # ----------------------------------------------------------------------------
 # 1. Load data and build the graph
 # ----------------------------------------------------------------------------
-def exploit_probability(edge):
+def exploit_probability(edge: dict) -> float:
     """Per-edge probability that the attacker succeeds.
 
     - Default: the EPSS score (probability of exploitation in the next 30 days).
-    - If the CVE is in CISA KEV (known to be exploited in the wild), floor it at 0.90.
+    - If the CVE is in CISA KEV (known to be exploited in the wild), floor it at KEV_FLOOR (0.90).
     """
     if edge.get("kev"):
-        return max(edge["epss"], 0.90)
+        return max(edge["epss"], KEV_FLOOR)
     return edge["epss"]
 
 
-def load_network(path):
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+KEV_FLOOR = 0.90  # change only for the sensitivity analysis in experiments.py
 
+
+def load_network(path: str | Path) -> Network:
+    with open(path, encoding="utf-8") as f:
+        return prepare(json.load(f))
+
+
+def prepare(data: Network) -> Network:
+    """Validate a network dict and add per-edge id, probability p and cost (in place)."""
     # Several CVEs between the same two hosts are allowed (one edge record per CVE).
     # The hop A->B stays open while ANY of its CVEs is unpatched.
     seen = set()
@@ -50,7 +62,7 @@ def load_network(path):
     return data
 
 
-def build_graph(data, patched=frozenset()):
+def build_graph(data: Network, patched: CveSet = frozenset()) -> nx.DiGraph:
     """NetworkX DiGraph of the network, leaving out patched CVEs.
 
     One graph edge per host pair. Its attribute `ids` lists the unpatched edge records
@@ -73,7 +85,7 @@ def build_graph(data, patched=frozenset()):
 # ----------------------------------------------------------------------------
 # 2. Attack paths and risk scoring
 # ----------------------------------------------------------------------------
-def all_attack_paths(data, cutoff=None, max_paths=None):
+def all_attack_paths(data: Network, cutoff: int | None = None, max_paths: int | None = None) -> list[AttackPath]:
     """Every simple path from an entry point to a target, on the UNPATCHED graph.
 
     Each path stores `hops`: for every hop, the edge ids (one per CVE) that can be used
@@ -97,23 +109,23 @@ def all_attack_paths(data, cutoff=None, max_paths=None):
     return paths
 
 
-def hop_probability(hop, edges, patched=frozenset()):
+def hop_probability(hop: list[int], edges: list[dict], patched: CveSet = frozenset()) -> float:
     """Chance the attacker gets across one hop: 1 - prod(1 - p) over its UNPATCHED CVEs."""
     return 1 - prod(1 - edges[i]["p"] for i in hop if edges[i]["cve"] not in patched)
 
 
-def path_probability(path, edges, patched=frozenset()):
+def path_probability(path: AttackPath, edges: list[dict], patched: CveSet = frozenset()) -> float:
     """Probability the attacker gets through every hop (hops treated as independent)."""
     return prod(hop_probability(h, edges, patched) for h in path["hops"])
 
 
-def surviving_paths(paths, edges, patched):
+def surviving_paths(paths: list[AttackPath], edges: list[dict], patched: CveSet) -> list[AttackPath]:
     """Paths that still work after patching: every hop keeps at least one unpatched CVE."""
     return [p for p in paths
             if all(any(edges[i]["cve"] not in patched for i in h) for h in p["hops"])]
 
 
-def weighted_risk(data, paths, patched=frozenset()):
+def weighted_risk(data: Network, paths: list[AttackPath], patched: CveSet = frozenset()) -> float:
     """Sum over surviving paths of  target_criticality x path_probability."""
     edges, crit = data["edges"], data["targets"]
     live = surviving_paths(paths, edges, patched)
@@ -126,12 +138,12 @@ def weighted_risk(data, paths, patched=frozenset()):
 #    the attacker can reach. Same random draws are reused for every patch set,
 #    so strategies are compared fairly.
 # ----------------------------------------------------------------------------
-def make_samples(data, n=20000, seed=7):
+def make_samples(data: Network, n: int = 20000, seed: int = 7) -> list[list[bool]]:
     rng = random.Random(seed)
     return [[rng.random() < e["p"] for e in data["edges"]] for _ in range(n)]
 
 
-def mc_compromise(data, samples, patched=frozenset()):
+def mc_compromise(data: Network, samples: list[list[bool]], patched: CveSet = frozenset()) -> float:
     """Expected fraction of total target value the attacker compromises (0..1)."""
     edges, crit = data["edges"], data["targets"]
     total_value = sum(crit.values())
@@ -157,7 +169,7 @@ def mc_compromise(data, samples, patched=frozenset()):
 # ----------------------------------------------------------------------------
 # 4. Per-CVE summary and chokepoint view
 # ----------------------------------------------------------------------------
-def cve_table(data, paths):
+def cve_table(data: Network, paths: list[AttackPath]) -> list[dict]:
     """One row per CVE: how severe it is, how likely, and how many paths run through it."""
     edges = data["edges"]
     rows = {}
@@ -174,29 +186,29 @@ def cve_table(data, paths):
 # ----------------------------------------------------------------------------
 # 5. Patch-ordering strategies. Each returns ALL CVEs in the order to patch them.
 # ----------------------------------------------------------------------------
-def rank_cvss(data, paths):
+def rank_cvss(data: Network, paths: list[AttackPath]) -> list[str]:
     """Traditional approach: highest CVSS first (ties broken by CVE id)."""
     return [r["cve"] for r in cve_table(data, paths)]
 
 
-def rank_epss(data, paths):
+def rank_epss(data: Network, paths: list[AttackPath]) -> list[str]:
     """Highest exploit probability first."""
     rows = cve_table(data, paths)
     return [r["cve"] for r in sorted(rows, key=lambda r: (-r["p"], r["cve"]))]
 
 
-def rank_random(data, paths, seed):
+def rank_random(data: Network, paths: list[AttackPath], seed: int) -> list[str]:
     cves = [r["cve"] for r in cve_table(data, paths)]
     random.Random(seed).shuffle(cves)
     return cves
 
 
-def cve_costs(data):
+def cve_costs(data: Network) -> dict[str, float]:
     """Patch cost per CVE (the `cost` field of its edges, default 1)."""
     return {e["cve"]: e["cost"] for e in data["edges"]}
 
 
-def rank_disruption(data, paths, cost_aware=False):
+def rank_disruption(data: Network, paths: list[AttackPath], cost_aware: bool = False) -> list[str]:
     """Greedy attack-path disruption (our method).
 
     Repeatedly pick the CVE whose patch removes the most remaining weighted path risk
@@ -230,7 +242,7 @@ def rank_disruption(data, paths, cost_aware=False):
     return chosen
 
 
-def rank_cost_aware(data, paths):
+def rank_cost_aware(data: Network, paths: list[AttackPath]) -> list[str]:
     """Cost-aware greedy: risk removed per unit of patch cost."""
     return rank_disruption(data, paths, cost_aware=True)
 
@@ -240,7 +252,7 @@ def _then_rest(data, paths, first):
     return first + [c for c in rank_cvss(data, paths) if c not in first]
 
 
-def rank_mincut(data, paths):
+def rank_mincut(data: Network, paths: list[AttackPath]) -> list[str]:
     """Min-cut baseline: patch the CVEs on a minimum cut between entry points and targets.
 
     Capacity of a host-pair edge = number of CVEs on it (patches needed to close it).
@@ -249,7 +261,7 @@ def rank_mincut(data, paths):
     CVEs on the cut come first (most cut edges first), then the rest by CVSS.
     """
     G = build_graph(data)
-    for u, v, d in G.edges(data=True):
+    for _u, _v, d in G.edges(data=True):
         d["capacity"] = len(d["ids"])
     for s in data["entry_points"]:
         G.add_edge("_SRC", s)  # no capacity attribute = infinite
@@ -267,7 +279,7 @@ def rank_mincut(data, paths):
     return _then_rest(data, paths, first)
 
 
-def rank_chokepoint(data, paths):
+def rank_chokepoint(data: Network, paths: list[AttackPath]) -> list[str]:
     """Chokepoint baseline: CVEs on the most central edges first (edge betweenness, summed per CVE).
 
     Needs no path enumeration, so it scales to big graphs.
@@ -281,7 +293,7 @@ def rank_chokepoint(data, paths):
     return sorted((r["cve"] for r in cve_table(data, paths)), key=lambda c: (-score.get(c, 0), c))
 
 
-def best_subset_ilp(data, paths, k):
+def best_subset_ilp(data: Network, paths: list[AttackPath], k: float) -> tuple[list[str], float]:
     """Exact optimum by integer programming (PuLP + HiGHS): best patch set of total cost <= k.
 
     Model (a weighted path cover): x_c = 1 if CVE c is patched; a hop is closed only if
@@ -316,7 +328,7 @@ def best_subset_ilp(data, paths, k):
     return chosen, weighted_risk(data, paths, frozenset(chosen))
 
 
-def best_subset(data, paths, k):
+def best_subset(data: Network, paths: list[AttackPath], k: int) -> tuple[list[str], float]:
     """Exact optimum by brute force: the k CVEs whose patching leaves the least risk.
 
     Fine for small networks (C(14,3) = 364 combinations). Use it to check how close
@@ -332,7 +344,7 @@ def best_subset(data, paths, k):
 # ----------------------------------------------------------------------------
 # 6. Evaluate an ordering for k = 0..K patches
 # ----------------------------------------------------------------------------
-def evaluate_order(data, paths, order, samples, K):
+def evaluate_order(data: Network, paths: list[AttackPath], order: list[str], samples: list[list[bool]], K: int) -> list[dict]:
     edges = data["edges"]
     base_risk = weighted_risk(data, paths)
     rows = []
