@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attack-Path Disruption</title>
+  <meta name="description" content="Risk-aware vulnerability remediation by attack-path disruption: results explorer.">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // apply the saved theme before first paint (no flash); storage may be blocked, so guard it
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#overview" aria-label="Attack-Path Disruption, back to overview">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 11 16 6M8 13l8 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Attack-Path Disruption</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#explorer">Explorer</a></li>
+          <li><a href="#plan">Plan</a></li>
+          <li><a href="#experiments">Experiments</a></li>
+          <li><a href="#exploits">Exploits</a></li>
+          <li><a href="#method">Method</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="load-error" class="callout danger" hidden>
+      No results found. Run <code>python run_all.py</code> and then <code>python src/export_web_data.py</code>, then reload.
+    </p>
+
+    <!-- 1. OVERVIEW -->
+    <section id="overview" aria-labelledby="h-overview">
+      <p class="eyebrow">VAPT course project · risk-aware remediation</p>
+      <h1 id="h-overview">Patch the CVEs that break the most attack paths, not just the highest scores.</h1>
+      <p class="lede">An edge <code>A → B</code> means an attacker on A can compromise B with one CVE. One CVE can label many edges, so one patch can close many routes to the crown jewels. A greedy <em>path-disruption</em> order is compared with CVSS-first, EPSS-first, random, min-cut and chokepoint orders at the same patch budget.</p>
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+      <p class="verdict" id="headline-verdict"></p>
+    </section>
+
+    <!-- 2. EXPLORER -->
+    <section id="explorer" aria-labelledby="h-explorer">
+      <div class="section-head">
+        <h2 id="h-explorer">Attack-graph explorer</h2>
+        <p>Move the patch budget and watch the attack paths close. Hover or tab onto any hop or host for details.</p>
+      </div>
+      <div class="controls">
+        <fieldset class="segmented" id="dataset-picker">
+          <legend>Network</legend>
+        </fieldset>
+        <div class="slider">
+          <label for="budget">Patches applied (path-disruption order): <output id="budget-out">0</output></label>
+          <input type="range" id="budget" min="0" max="0" value="0" step="1">
+        </div>
+      </div>
+      <div class="explorer">
+        <figure class="card graph-card">
+          <svg id="graph" role="group" aria-label="Attack graph"></svg>
+          <figcaption class="legend" id="graph-legend"></figcaption>
+        </figure>
+        <aside class="card side" aria-label="Details">
+          <h3>At this budget</h3>
+          <dl class="stats" id="budget-stats"></dl>
+          <h3>Same budget, other orders</h3>
+          <div id="budget-compare"></div>
+          <h3>Selected</h3>
+          <div id="detail" class="detail" aria-live="polite"><p class="muted">Hover or focus a hop or host.</p></div>
+        </aside>
+      </div>
+      <p class="note" id="dataset-note"></p>
+    </section>
+
+    <!-- 3. PLAN -->
+    <section id="plan" aria-labelledby="h-plan">
+      <div class="section-head">
+        <h2 id="h-plan">Remediation plan</h2>
+        <p>Ranked patches for the selected network, with the reason for each step.</p>
+      </div>
+      <div class="stack">
+        <div class="card table-card">
+          <table class="data" id="plan-table">
+            <caption class="sr-only">Remediation plan in path-disruption order</caption>
+          </table>
+        </div>
+        <figure class="card">
+          <div class="chart-head">
+            <figcaption id="cmp-title">Risk left after each patch</figcaption>
+            <fieldset class="segmented small" id="metric-picker">
+              <legend class="sr-only">Metric</legend>
+            </fieldset>
+          </div>
+          <div class="chart" id="cmp-chart"></div>
+          <details><summary>Show data table</summary><div id="cmp-table"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIMENTS -->
+    <section id="experiments" aria-labelledby="h-exp">
+      <div class="section-head">
+        <h2 id="h-exp">Experiments across many networks</h2>
+        <p id="exp-settings"></p>
+      </div>
+      <fieldset class="segmented" id="size-picker"><legend>Network size</legend></fieldset>
+      <div class="grid-2">
+        <figure class="card">
+          <figcaption>Monte Carlo risk left (% of start), mean with 95% band</figcaption>
+          <div class="chart" id="exp-chart"></div>
+          <details><summary>Show data table</summary><div id="exp-table"></div></details>
+        </figure>
+        <div class="card">
+          <table class="data" id="exp-summary"><caption class="sr-only">Summary per strategy</caption></table>
+          <p class="verdict small" id="exp-verdict"></p>
+          <p class="muted small" id="exp-timing"></p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Sensitivity (50 hosts)</h3>
+          <ul class="checks" id="sens"></ul>
+        </div>
+        <div class="card">
+          <h3>Greedy vs exact optimum</h3>
+          <p id="gap"></p>
+          <h3>Where it does not win</h3>
+          <p id="losses"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPLOITS -->
+    <section id="exploits" aria-labelledby="h-msf">
+      <div class="section-head">
+        <h2 id="h-msf">Public exploit evidence (Metasploit catalogue)</h2>
+        <p>Read-only match of the sample network's CVEs against Metasploit's public module catalogue. Nothing was run against any host. A module shows an exploit <em>exists</em>, not that the edge works in a given network.</p>
+      </div>
+      <div class="card table-card"><table class="data" id="msf-table"><caption class="sr-only">Metasploit modules per CVE</caption></table></div>
+    </section>
+
+    <!-- 6. METHOD -->
+    <section id="method" aria-labelledby="h-method">
+      <div class="section-head"><h2 id="h-method">Method and limitations</h2></div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Risk model</h3>
+          <ul>
+            <li>Hop probability <code>p</code> = EPSS, floored at <span id="kev-floor"></span> if the CVE is in CISA KEV.</li>
+            <li>Several CVEs on one hop: <code>1 − Π(1 − p)</code>; the hop closes only when all are patched.</li>
+            <li>Path probability = product of its hops. Path-sum risk = Σ target value × path probability.</li>
+            <li>Monte Carlo: every hop succeeds with probability <code>p</code>; expected share of target value reached. This is the headline metric.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Strategies</h3>
+          <ul>
+            <li><b>Path disruption</b> (ours): greedily patch the CVE that removes the most remaining path risk. Path weight removed is submodular, so greedy keeps ≥ 63% of the optimum.</li>
+            <li><b>CVSS-first</b>, <b>EPSS-first</b>, <b>random</b>: classic orders.</li>
+            <li><b>Min-cut</b>: CVEs on a minimum edge cut (approximates the NP-hard label cut).</li>
+            <li><b>Chokepoint</b>: CVEs on the most central edges.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Threats to validity</h3>
+          <ul>
+            <li>Hops are treated as independent; real attacks are correlated.</li>
+            <li>A static snapshot: no privilege levels, no attacker learning, no time.</li>
+            <li>Experiments use synthetic networks; the sample network values are illustrative.</li>
+            <li>Path-sum risk over-counts shared hops; claims rest on Monte Carlo.</li>
+            <li>Greedy only sees paths up to the hop cutoff.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Every number on this page is read from <code>results/</code> by <code>src/export_web_data.py</code>. <span id="generated"></span></p>
+    <p>Defensive project. Scan or test only machines you own or are authorised to test.</p>
+  </footer>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script src="data/results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

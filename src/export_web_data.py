@@ -1,0 +1,120 @@
+"""
+export_web_data.py - collect generated results into web/data/results.js for the website.
+
+    python src/export_web_data.py
+    python -m http.server 8000 --bind 127.0.0.1 --directory web     ->  http://127.0.0.1:8000
+
+The website only DISPLAYS numbers; every number comes from files written by run_demo.py,
+experiments.py and msf_check.py (run `python run_all.py` first). Nothing is typed by hand.
+Output is a .js file (window.RESULTS = {...}) so index.html also opens straight from disk.
+"""
+
+import csv
+import json
+import statistics as st
+import sys
+from datetime import datetime
+from pathlib import Path
+
+import attack_graph as ag
+
+ROOT = Path(__file__).resolve().parent.parent
+RES = ROOT / "results"
+OUT = ROOT / "web" / "data" / "results.js"
+DATASETS = [  # (id, label, network file, results folder)
+    ("sample", "Sample network (illustrative values)", "data/network.json", RES),
+    ("enriched", "Sample network + live NVD / EPSS / KEV", "data/network_enriched.json", RES / "network_enriched"),
+    ("scan", "Parsed Nmap lab scan", "data/network_scan.json", RES / "network_scan"),
+]
+
+
+def read_csv(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def num(x: str) -> float | int | str:
+    """CSV text -> int/float when it is a number, else the text itself."""
+    try:
+        return int(x)
+    except ValueError:
+        try:
+            return float(x)
+        except ValueError:
+            return x
+
+
+def dataset(did: str, label: str, net_file: str, folder: Path) -> dict:
+    data = ag.load_network(ROOT / net_file)
+    curves = {}
+    for r in read_csv(folder / "strategy_curves.csv"):
+        curves.setdefault(r["strategy"], []).append(
+            {"k": int(r["k"]), "paths": float(r["paths_open"]), "risk": float(r["risk_pct"]),
+             "mc": float(r["mc_compromise_pct"])})
+    plan = [{k: num(v) for k, v in r.items()} for r in read_csv(folder / "remediation_plan.csv")]
+    return {
+        "id": did, "label": label, "note": data.get("_note", ""),
+        "entry": data["entry_points"], "targets": data["targets"],
+        "hosts": {h: {"zone": i["zone"], "pos": i["pos"], "desc": i.get("desc", "")}
+                  for h, i in data["hosts"].items()},
+        "edges": [{"src": e["src"], "dst": e["dst"], "cve": e["cve"], "cvss": e["cvss"],
+                   "epss": e["epss"], "kev": bool(e["kev"]), "p": round(e["p"], 4)} for e in data["edges"]],
+        "paths": int(curves["disruption"][0]["paths"]),
+        "curves": curves, "plan": plan,
+    }
+
+
+def experiments() -> dict:
+    """Mean and 95% interval of relative Monte Carlo risk per size, strategy and k."""
+    groups = {}
+    for r in read_csv(RES / "experiments.csv"):
+        groups.setdefault((int(r["size"]), r["strategy"], int(r["k"])), []).append(float(r["mc_rel_pct"]))
+    curves = {}
+    for (size, strat, k), xs in sorted(groups.items()):
+        m = st.mean(xs)
+        h = 1.96 * st.stdev(xs) / len(xs) ** 0.5 if len(xs) > 1 else 0.0
+        curves.setdefault(str(size), {}).setdefault(strat, []).append(
+            {"k": k, "mean": round(m, 2), "lo": round(max(0, m - h), 2), "hi": round(min(100, m + h), 2)})
+    n_nets = len({(r["size"], r["seed"]) for r in read_csv(RES / "experiments.csv")})
+    summary = [{k: num(v) for k, v in r.items()} for r in read_csv(RES / "experiments_summary.csv")]
+
+    md = (RES / "experiments_summary.md").read_text(encoding="utf-8").splitlines()
+    sec, verdicts, sens, gap, timing, settings = None, {}, [], "", {}, md[2] if len(md) > 2 else ""
+    for line in md:
+        if line.startswith("## "):
+            sec = line[3:]
+        elif line.startswith("- ") and sec and sec.endswith("hosts"):
+            if line.startswith("- Time"):
+                timing[sec.split()[0]] = line[2:]
+            else:
+                verdicts[sec.split()[0]] = line[2:]
+        elif line.startswith("- ") and sec and sec.startswith("Sensitivity"):
+            sens.append(line[2:])
+        elif sec and sec.startswith("Greedy vs exact") and line.startswith("Gap"):
+            gap = line
+    return {"curves": curves, "summary": summary, "verdicts": verdicts, "timing": timing,
+            "sensitivity": sens, "gap": gap, "settings": settings, "networks": n_nets}
+
+
+def main() -> int:
+    missing = [p for p in [RES / "experiments.csv", RES / "msf_check.csv"]
+               + [f / "strategy_curves.csv" for *_, f in DATASETS] if not p.exists()]
+    if missing:
+        print("Missing generated files (run `python run_all.py` first):\n  " + "\n  ".join(map(str, missing)))
+        return 1
+    payload = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "datasets": [dataset(*d) for d in DATASETS],
+        "experiments": experiments(),
+        "msf": [{k: num(v) for k, v in r.items()} for r in read_csv(RES / "msf_check.csv")],
+        "kev_floor": ag.KEV_FLOOR,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text("// generated by src/export_web_data.py - do not edit\nwindow.RESULTS = "
+                   + json.dumps(payload, separators=(",", ":")) + ";\n", encoding="utf-8")
+    print(f"Wrote {OUT} ({OUT.stat().st_size // 1024} KB)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
