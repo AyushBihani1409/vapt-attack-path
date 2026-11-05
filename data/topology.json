@@ -1,0 +1,12 @@
+{
+  "_note": "Firewall matrix for the sample lab. reach[from_zone][to_zone] = ports allowed ('*' = all). Zones are listed in drawing order.",
+  "zones": {"internet": [], "dmz": ["10.0.1.0/24"], "internal": ["10.0.2.0/24"], "restricted": ["10.0.3.0/24"]},
+  "entry_points": {"Internet": "internet"},
+  "targets": {"db": 10, "dc": 10},
+  "reach": {
+    "internet":   {"dmz": [80, 443, 8080]},
+    "dmz":        {"dmz": [22], "internal": [22, 80, 8009, 8443, 445]},
+    "internal":   {"internal": [445, 3389, 8443], "restricted": [3306, 445, 135]},
+    "restricted": {"restricted": "*"}
+  }
+}

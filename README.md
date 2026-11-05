@@ -66,3 +66,10 @@ python src/enrich_network.py --refresh  # ignore the cache and download again
 python src/run_demo.py --data data/network_enriched.json   # results go to results/network_enriched/
 ```
 Sources: NVD (CVSS v4.0 > 3.1 > 3.0 > 2.0), FIRST EPSS, CISA KEV. Responses are cached in `data/cache/` with the fetch date, so reruns work offline. Set `NVD_API_KEY` for faster NVD fetches. A CVE with no data from a source is reported as MISSING and keeps its sample value. `data/network.json` stays frozen as the test fixture; the 18-path / 3-patch baseline applies to it only.
+
+## Scan parser (Phase 2)
+```
+python src/scan_parser.py data/sample_scan.xml data/topology.json   # -> data/network_scan.json
+python src/run_demo.py --data data/network_scan.json
+```
+Edge `A -> B` (CVE X) exists only if B has an open port whose Nmap `vulners` output lists CVE X **and** the firewall matrix in `topology.json` lets A's zone reach that port. Only `CVE-` ids are kept. Several CVEs between the same two hosts stay as separate edges: the hop's probability is 1 - prod(1 - p) over its unpatched CVEs, and the hop closes only when all of them are patched. `data/sample_scan.xml` is a fictional lab scan for tests.

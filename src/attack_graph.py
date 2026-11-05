@@ -7,6 +7,7 @@ Hosts are nodes. An edge A -> B means "an attacker who controls A can compromise
 using vulnerability <CVE>". Each edge gets an exploit probability p. An *attack path*
 is a chain of edges from an entry point (Internet) to a crown-jewel target (DB, DC).
 Patching a CVE removes EVERY edge labelled with that CVE (one fix, many edges).
+If two hosts are linked by several CVEs, the hop stays open until all of them are patched.
 We pick the patches that remove the most risk, instead of just the highest CVSS.
 """
 
@@ -35,63 +36,88 @@ def load_network(path):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
 
+    # Several CVEs between the same two hosts are allowed (one edge record per CVE).
+    # The hop A->B stays open while ANY of its CVEs is unpatched.
     seen = set()
     for i, e in enumerate(data["edges"]):
         e["id"] = i
         e["p"] = exploit_probability(e)
-        pair = (e["src"], e["dst"])
-        assert pair not in seen, f"duplicate edge {pair}: this demo keeps one edge per host pair"
-        seen.add(pair)
-        assert e["src"] in data["hosts"] and e["dst"] in data["hosts"], f"unknown host in {pair}"
+        e.setdefault("cost", 1)  # patch effort; 1 unless network.json says otherwise
+        key = (e["src"], e["dst"], e["cve"])
+        assert key not in seen, f"duplicate edge {key}"
+        seen.add(key)
+        assert e["src"] in data["hosts"] and e["dst"] in data["hosts"], f"unknown host in {key}"
     return data
 
 
 def build_graph(data, patched=frozenset()):
-    """NetworkX DiGraph of the network, leaving out edges whose CVE is patched."""
+    """NetworkX DiGraph of the network, leaving out patched CVEs.
+
+    One graph edge per host pair. Its attribute `ids` lists the unpatched edge records
+    (one per CVE) on that pair, and `cve` is their CVE ids joined by "/" (for labels).
+    """
     G = nx.DiGraph()
     G.add_nodes_from(data["hosts"])
     for e in data["edges"]:
         if e["cve"] in patched:
             continue
-        G.add_edge(e["src"], e["dst"], id=e["id"], cve=e["cve"], cvss=e["cvss"],
-                   epss=e["epss"], kev=e["kev"], p=e["p"])
+        if G.has_edge(e["src"], e["dst"]):
+            d = G[e["src"]][e["dst"]]
+            d["ids"].append(e["id"])
+            d["cve"] += "/" + e["cve"]
+        else:
+            G.add_edge(e["src"], e["dst"], ids=[e["id"]], cve=e["cve"])
     return G
 
 
 # ----------------------------------------------------------------------------
 # 2. Attack paths and risk scoring
 # ----------------------------------------------------------------------------
-def all_attack_paths(data):
+def all_attack_paths(data, cutoff=None, max_paths=None):
     """Every simple path from an entry point to a target, on the UNPATCHED graph.
 
-    Each path stores its edge ids, so we can later ask "does it survive patch set X?"
-    without rebuilding the graph.
+    Each path stores `hops`: for every hop, the edge ids (one per CVE) that can be used
+    on it, plus `edge_ids` (all of them, flat). So we can later ask "does it survive
+    patch set X?" without rebuilding the graph.
+    cutoff:    ignore paths longer than this many hops (None = no limit).
+    max_paths: stop after this many paths and print a warning (None = no limit).
+    Both exist because the number of simple paths grows exponentially with network size.
     """
     G = build_graph(data)
     paths = []
     for s in data["entry_points"]:
         for t in data["targets"]:
-            for nodes in nx.all_simple_paths(G, s, t):
-                eids = [G[u][v]["id"] for u, v in zip(nodes, nodes[1:])]
-                paths.append({"nodes": nodes, "edge_ids": eids, "target": t})
+            for nodes in nx.all_simple_paths(G, s, t, cutoff=cutoff):
+                hops = [G[u][v]["ids"] for u, v in zip(nodes, nodes[1:])]
+                paths.append({"nodes": nodes, "hops": hops,
+                              "edge_ids": [i for h in hops for i in h], "target": t})
+                if max_paths and len(paths) >= max_paths:
+                    print(f"WARNING: path cap {max_paths} reached; risk is computed on a subset")
+                    return paths
     return paths
 
 
-def path_probability(path, edges):
+def hop_probability(hop, edges, patched=frozenset()):
+    """Chance the attacker gets across one hop: 1 - prod(1 - p) over its UNPATCHED CVEs."""
+    return 1 - prod(1 - edges[i]["p"] for i in hop if edges[i]["cve"] not in patched)
+
+
+def path_probability(path, edges, patched=frozenset()):
     """Probability the attacker gets through every hop (hops treated as independent)."""
-    return prod(edges[i]["p"] for i in path["edge_ids"])
+    return prod(hop_probability(h, edges, patched) for h in path["hops"])
 
 
 def surviving_paths(paths, edges, patched):
-    """Paths that still work after patching the CVEs in `patched`."""
-    return [p for p in paths if all(edges[i]["cve"] not in patched for i in p["edge_ids"])]
+    """Paths that still work after patching: every hop keeps at least one unpatched CVE."""
+    return [p for p in paths
+            if all(any(edges[i]["cve"] not in patched for i in h) for h in p["hops"])]
 
 
 def weighted_risk(data, paths, patched=frozenset()):
     """Sum over surviving paths of  target_criticality x path_probability."""
     edges, crit = data["edges"], data["targets"]
     live = surviving_paths(paths, edges, patched)
-    return sum(crit[p["target"]] * path_probability(p, edges) for p in live)
+    return sum(crit[p["target"]] * path_probability(p, edges, patched) for p in live)
 
 
 # ----------------------------------------------------------------------------

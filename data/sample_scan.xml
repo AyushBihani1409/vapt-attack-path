@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SAMPLE lab scan for tests: fictional lab addresses; same shape as Nmap vulners XML output -->
+<nmaprun scanner="nmap" args="nmap -sV --script vulners -oX sample_scan.xml 10.0.0.0/16">
+  <host><status state="up"/>
+    <address addr="10.0.1.10" addrtype="ipv4"/>
+    <hostnames><hostname name="web1" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open"/><service name="svc" product="Apache httpd 2.4.49"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2021-41773</elem><elem key="cvss">7.5</elem><elem key="type">cve</elem></table>
+          <table><elem key="id">EDB-ID:50383</elem><elem key="cvss">7.5</elem><elem key="type">exploitdb</elem></table>
+        </table></script>
+      </port>
+      <port protocol="tcp" portid="8009"><state state="open"/><service name="svc" product="Apache Jserv (AJP13)"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2020-1938</elem><elem key="cvss">9.8</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.1.11" addrtype="ipv4"/>
+    <hostnames><hostname name="web2" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="8080"><state state="open"/><service name="svc" product="Apache Tomcat"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2022-22965</elem><elem key="cvss">9.8</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.1.12" addrtype="ipv4"/>
+    <hostnames><hostname name="vpn" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="443"><state state="open"/><service name="svc" product="Pulse Secure"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2019-11510</elem><elem key="cvss">10.0</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.1.13" addrtype="ipv4"/>
+    <hostnames><hostname name="mail" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="25"><state state="open"/><service name="svc" product="Exim smtpd"/>
+      </port>
+      <port protocol="tcp" portid="443"><state state="open"/><service name="svc" product="Apache httpd"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2014-6271</elem><elem key="cvss">9.8</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.2.20" addrtype="ipv4"/>
+    <hostnames><hostname name="jump" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open"/><service name="svc" product="OpenSSH + sudo 1.8.31"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2021-3156</elem><elem key="cvss">7.8</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.2.21" addrtype="ipv4"/>
+    <hostnames><hostname name="app1" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open"/><service name="svc" product="Drupal 7"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2018-7600</elem><elem key="cvss">9.8</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+      <port protocol="tcp" portid="8443"><state state="open"/><service name="svc" product="Java app (log4j)"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2021-44228</elem><elem key="cvss">10.0</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.2.22" addrtype="ipv4"/>
+    <hostnames><hostname name="filesrv" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="445"><state state="open"/><service name="svc" product="Microsoft SMB"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2017-0144</elem><elem key="cvss">8.1</elem><elem key="type">cve</elem></table>
+          <table><elem key="id">CVE-2020-0796</elem><elem key="cvss">10.0</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.2.23" addrtype="ipv4"/>
+    <hostnames><hostname name="printsrv" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="3389"><state state="open"/><service name="svc" product="Microsoft RDP"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2019-0708</elem><elem key="cvss">9.8</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.3.30" addrtype="ipv4"/>
+    <hostnames><hostname name="db" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="3306"><state state="open"/><service name="svc" product="MySQL 5.1"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2012-2122</elem><elem key="cvss">5.1</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/>
+    <address addr="10.0.3.31" addrtype="ipv4"/>
+    <hostnames><hostname name="dc" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="445"><state state="open"/><service name="svc" product="Microsoft SMB"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2021-42287</elem><elem key="cvss">7.5</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+      <port protocol="tcp" portid="135"><state state="open"/><service name="svc" product="MS RPC"/>
+        <script id="vulners" output="..."><table key="cpe:/a:sample">
+          <table><elem key="id">CVE-2020-1472</elem><elem key="cvss">5.5</elem><elem key="type">cve</elem></table>
+        </table></script>
+      </port>
+      <port protocol="tcp" portid="3389"><state state="open"/><service name="svc" product="Microsoft RDP"/>
+      </port>
+    </ports>
+  </host>
+  <host><status state="up"/><address addr="10.0.2.99" addrtype="ipv4"/><ports><port protocol="tcp" portid="22"><state state="closed"/></port></ports></host>
+</nmaprun>
