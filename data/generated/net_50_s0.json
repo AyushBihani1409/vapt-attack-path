@@ -1,0 +1,1966 @@
+{
+ "_note": "SYNTHETIC network: generate(50, seed=0, dead_end_share=0.15)",
+ "entry_points": [
+  "Internet"
+ ],
+ "targets": {
+  "RES00": 10,
+  "RES01": 10
+ },
+ "hosts": {
+  "Internet": {
+   "zone": "external",
+   "pos": [
+    0.0,
+    0.5
+   ],
+   "desc": ""
+  },
+  "DMZ00": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    6.0
+   ],
+   "desc": "dead end"
+  },
+  "DMZ01": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    5.0
+   ],
+   "desc": ""
+  },
+  "DMZ02": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    4.0
+   ],
+   "desc": ""
+  },
+  "DMZ03": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    3.0
+   ],
+   "desc": ""
+  },
+  "DMZ04": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    2.0
+   ],
+   "desc": "dead end"
+  },
+  "DMZ05": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    1.0
+   ],
+   "desc": ""
+  },
+  "DMZ06": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    0.0
+   ],
+   "desc": ""
+  },
+  "DMZ07": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    -1.0
+   ],
+   "desc": ""
+  },
+  "DMZ08": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    -2.0
+   ],
+   "desc": ""
+  },
+  "DMZ09": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    -3.0
+   ],
+   "desc": ""
+  },
+  "DMZ10": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    -4.0
+   ],
+   "desc": ""
+  },
+  "DMZ11": {
+   "zone": "dmz",
+   "pos": [
+    3.5,
+    -5.0
+   ],
+   "desc": ""
+  },
+  "INT00": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    6.0
+   ],
+   "desc": ""
+  },
+  "INT01": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    5.58
+   ],
+   "desc": ""
+  },
+  "INT02": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    5.15
+   ],
+   "desc": ""
+  },
+  "INT03": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    4.73
+   ],
+   "desc": ""
+  },
+  "INT04": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    4.31
+   ],
+   "desc": ""
+  },
+  "INT05": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    3.88
+   ],
+   "desc": ""
+  },
+  "INT06": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    3.46
+   ],
+   "desc": ""
+  },
+  "INT07": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    3.04
+   ],
+   "desc": ""
+  },
+  "INT08": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    2.62
+   ],
+   "desc": ""
+  },
+  "INT09": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    2.19
+   ],
+   "desc": ""
+  },
+  "INT10": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    1.77
+   ],
+   "desc": ""
+  },
+  "INT11": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    1.35
+   ],
+   "desc": ""
+  },
+  "INT12": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    0.92
+   ],
+   "desc": "dead end"
+  },
+  "INT13": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    0.5
+   ],
+   "desc": ""
+  },
+  "INT14": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    0.08
+   ],
+   "desc": ""
+  },
+  "INT15": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -0.35
+   ],
+   "desc": "dead end"
+  },
+  "INT16": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -0.77
+   ],
+   "desc": "dead end"
+  },
+  "INT17": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -1.19
+   ],
+   "desc": ""
+  },
+  "INT18": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -1.62
+   ],
+   "desc": ""
+  },
+  "INT19": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -2.04
+   ],
+   "desc": ""
+  },
+  "INT20": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -2.46
+   ],
+   "desc": ""
+  },
+  "INT21": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -2.88
+   ],
+   "desc": ""
+  },
+  "INT22": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -3.31
+   ],
+   "desc": ""
+  },
+  "INT23": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -3.73
+   ],
+   "desc": ""
+  },
+  "INT24": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -4.15
+   ],
+   "desc": ""
+  },
+  "INT25": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -4.58
+   ],
+   "desc": "dead end"
+  },
+  "INT26": {
+   "zone": "internal",
+   "pos": [
+    7.0,
+    -5.0
+   ],
+   "desc": ""
+  },
+  "RES00": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    6.0
+   ],
+   "desc": "target"
+  },
+  "RES01": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    4.78
+   ],
+   "desc": "target"
+  },
+  "RES02": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    3.56
+   ],
+   "desc": ""
+  },
+  "RES03": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    2.33
+   ],
+   "desc": ""
+  },
+  "RES04": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    1.11
+   ],
+   "desc": ""
+  },
+  "RES05": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    -0.11
+   ],
+   "desc": ""
+  },
+  "RES06": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    -1.33
+   ],
+   "desc": ""
+  },
+  "RES07": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    -2.56
+   ],
+   "desc": ""
+  },
+  "RES08": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    -3.78
+   ],
+   "desc": ""
+  },
+  "RES09": {
+   "zone": "restricted",
+   "pos": [
+    10.5,
+    -5.0
+   ],
+   "desc": ""
+  }
+ },
+ "edges": [
+  {
+   "src": "Internet",
+   "dst": "DMZ00",
+   "cve": "CVE-9999-00026",
+   "cvss": 9.2,
+   "epss": 0.0,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "DMZ01",
+   "cve": "CVE-9999-00013",
+   "cvss": 7.2,
+   "epss": 0.0042,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "DMZ01",
+   "cve": "CVE-9999-00013",
+   "cvss": 7.2,
+   "epss": 0.0042,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ01",
+   "cve": "CVE-9999-00013",
+   "cvss": 7.2,
+   "epss": 0.0042,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "DMZ02",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "DMZ02",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ02",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "DMZ01",
+   "dst": "DMZ03",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "DMZ03",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ06",
+   "dst": "DMZ03",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ03",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ06",
+   "dst": "DMZ04",
+   "cve": "CVE-9999-00027",
+   "cvss": 9.8,
+   "epss": 0.0194,
+   "kev": false
+  },
+  {
+   "src": "DMZ10",
+   "dst": "DMZ04",
+   "cve": "CVE-9999-00027",
+   "cvss": 9.8,
+   "epss": 0.0194,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ04",
+   "cve": "CVE-9999-00027",
+   "cvss": 9.8,
+   "epss": 0.0194,
+   "kev": false
+  },
+  {
+   "src": "DMZ10",
+   "dst": "DMZ05",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ05",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "DMZ06",
+   "cve": "CVE-9999-00008",
+   "cvss": 7.6,
+   "epss": 0.3997,
+   "kev": true
+  },
+  {
+   "src": "DMZ02",
+   "dst": "DMZ06",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ06",
+   "cve": "CVE-9999-00008",
+   "cvss": 7.6,
+   "epss": 0.3997,
+   "kev": true
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ06",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "DMZ07",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "DMZ07",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "DMZ07",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ07",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ08",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ03",
+   "dst": "DMZ09",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ09",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "DMZ10",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ10",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "DMZ07",
+   "dst": "DMZ11",
+   "cve": "CVE-9999-00003",
+   "cvss": 7.2,
+   "epss": 0.0003,
+   "kev": false
+  },
+  {
+   "src": "DMZ07",
+   "dst": "DMZ11",
+   "cve": "CVE-9999-00018",
+   "cvss": 9.7,
+   "epss": 0.1238,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ11",
+   "cve": "CVE-9999-00003",
+   "cvss": 7.2,
+   "epss": 0.0003,
+   "kev": false
+  },
+  {
+   "src": "Internet",
+   "dst": "DMZ11",
+   "cve": "CVE-9999-00018",
+   "cvss": 9.7,
+   "epss": 0.1238,
+   "kev": false
+  },
+  {
+   "src": "DMZ06",
+   "dst": "INT00",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT10",
+   "dst": "INT00",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT26",
+   "dst": "INT00",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "INT01",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "INT01",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "INT01",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT14",
+   "dst": "INT01",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT20",
+   "dst": "INT01",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "INT02",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT03",
+   "dst": "INT02",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT04",
+   "dst": "INT02",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT18",
+   "dst": "INT02",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT21",
+   "dst": "INT02",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ01",
+   "dst": "INT03",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "INT03",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT04",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT01",
+   "dst": "INT04",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT22",
+   "dst": "INT04",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ01",
+   "dst": "INT05",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT05",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT07",
+   "dst": "INT05",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT09",
+   "dst": "INT05",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT22",
+   "dst": "INT05",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT24",
+   "dst": "INT05",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT06",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "INT07",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT00",
+   "dst": "INT07",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT17",
+   "dst": "INT07",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ03",
+   "dst": "INT08",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT08",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "INT08",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ10",
+   "dst": "INT09",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT05",
+   "dst": "INT09",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT20",
+   "dst": "INT09",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ06",
+   "dst": "INT10",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ10",
+   "dst": "INT10",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT11",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT11",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT02",
+   "dst": "INT11",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT02",
+   "dst": "INT11",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT04",
+   "dst": "INT11",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT04",
+   "dst": "INT11",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT07",
+   "dst": "INT11",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT07",
+   "dst": "INT11",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT09",
+   "dst": "INT11",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT09",
+   "dst": "INT11",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT18",
+   "dst": "INT11",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT18",
+   "dst": "INT11",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT19",
+   "dst": "INT11",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT19",
+   "dst": "INT11",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ07",
+   "dst": "INT12",
+   "cve": "CVE-9999-00028",
+   "cvss": 9.8,
+   "epss": 0.0019,
+   "kev": false
+  },
+  {
+   "src": "INT20",
+   "dst": "INT12",
+   "cve": "CVE-9999-00028",
+   "cvss": 9.8,
+   "epss": 0.0019,
+   "kev": false
+  },
+  {
+   "src": "INT26",
+   "dst": "INT12",
+   "cve": "CVE-9999-00028",
+   "cvss": 9.8,
+   "epss": 0.0019,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "INT13",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "INT13",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "INT13",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "INT13",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT21",
+   "dst": "INT13",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT21",
+   "dst": "INT13",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT23",
+   "dst": "INT13",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT23",
+   "dst": "INT13",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "INT14",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "INT14",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "DMZ10",
+   "dst": "INT14",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "INT08",
+   "dst": "INT14",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "INT09",
+   "dst": "INT14",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "INT15",
+   "cve": "CVE-9999-00029",
+   "cvss": 9.0,
+   "epss": 0.1084,
+   "kev": false
+  },
+  {
+   "src": "INT14",
+   "dst": "INT15",
+   "cve": "CVE-9999-00029",
+   "cvss": 9.0,
+   "epss": 0.1084,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "INT16",
+   "cve": "CVE-9999-00030",
+   "cvss": 9.5,
+   "epss": 0.0006,
+   "kev": false
+  },
+  {
+   "src": "DMZ06",
+   "dst": "INT16",
+   "cve": "CVE-9999-00030",
+   "cvss": 9.5,
+   "epss": 0.0006,
+   "kev": false
+  },
+  {
+   "src": "DMZ11",
+   "dst": "INT16",
+   "cve": "CVE-9999-00030",
+   "cvss": 9.5,
+   "epss": 0.0006,
+   "kev": false
+  },
+  {
+   "src": "INT00",
+   "dst": "INT16",
+   "cve": "CVE-9999-00030",
+   "cvss": 9.5,
+   "epss": 0.0006,
+   "kev": false
+  },
+  {
+   "src": "INT08",
+   "dst": "INT16",
+   "cve": "CVE-9999-00030",
+   "cvss": 9.5,
+   "epss": 0.0006,
+   "kev": false
+  },
+  {
+   "src": "INT11",
+   "dst": "INT16",
+   "cve": "CVE-9999-00030",
+   "cvss": 9.5,
+   "epss": 0.0006,
+   "kev": false
+  },
+  {
+   "src": "INT26",
+   "dst": "INT16",
+   "cve": "CVE-9999-00030",
+   "cvss": 9.5,
+   "epss": 0.0006,
+   "kev": false
+  },
+  {
+   "src": "DMZ07",
+   "dst": "INT17",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT07",
+   "dst": "INT17",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT18",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "INT06",
+   "dst": "INT18",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "INT26",
+   "dst": "INT18",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "INT19",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ07",
+   "dst": "INT19",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT19",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT05",
+   "dst": "INT19",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT07",
+   "dst": "INT19",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT11",
+   "dst": "INT19",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT14",
+   "dst": "INT19",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ07",
+   "dst": "INT20",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT03",
+   "dst": "INT20",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ03",
+   "dst": "INT21",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "INT10",
+   "dst": "INT21",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "DMZ01",
+   "dst": "INT22",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "INT22",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT13",
+   "dst": "INT22",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT17",
+   "dst": "INT22",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "INT23",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "INT23",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT13",
+   "dst": "INT23",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ01",
+   "dst": "INT24",
+   "cve": "CVE-9999-00010",
+   "cvss": 8.6,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ03",
+   "dst": "INT24",
+   "cve": "CVE-9999-00010",
+   "cvss": 8.6,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT24",
+   "cve": "CVE-9999-00010",
+   "cvss": 8.6,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT01",
+   "dst": "INT24",
+   "cve": "CVE-9999-00010",
+   "cvss": 8.6,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT14",
+   "dst": "INT24",
+   "cve": "CVE-9999-00010",
+   "cvss": 8.6,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ05",
+   "dst": "INT25",
+   "cve": "CVE-9999-00031",
+   "cvss": 9.0,
+   "epss": 0.0017,
+   "kev": false
+  },
+  {
+   "src": "DMZ08",
+   "dst": "INT25",
+   "cve": "CVE-9999-00031",
+   "cvss": 9.0,
+   "epss": 0.0017,
+   "kev": false
+  },
+  {
+   "src": "INT17",
+   "dst": "INT25",
+   "cve": "CVE-9999-00031",
+   "cvss": 9.0,
+   "epss": 0.0017,
+   "kev": false
+  },
+  {
+   "src": "DMZ02",
+   "dst": "INT26",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "DMZ09",
+   "dst": "INT26",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT08",
+   "dst": "INT26",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT21",
+   "dst": "RES00",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "INT21",
+   "dst": "RES00",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "RES03",
+   "dst": "RES00",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "RES03",
+   "dst": "RES00",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "RES06",
+   "dst": "RES00",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "RES06",
+   "dst": "RES00",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "RES09",
+   "dst": "RES00",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "RES09",
+   "dst": "RES00",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT06",
+   "dst": "RES01",
+   "cve": "CVE-9999-00014",
+   "cvss": 7.4,
+   "epss": 0.0077,
+   "kev": false
+  },
+  {
+   "src": "INT06",
+   "dst": "RES01",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "RES07",
+   "dst": "RES01",
+   "cve": "CVE-9999-00014",
+   "cvss": 7.4,
+   "epss": 0.0077,
+   "kev": false
+  },
+  {
+   "src": "RES07",
+   "dst": "RES01",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "RES09",
+   "dst": "RES01",
+   "cve": "CVE-9999-00014",
+   "cvss": 7.4,
+   "epss": 0.0077,
+   "kev": false
+  },
+  {
+   "src": "RES09",
+   "dst": "RES01",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT04",
+   "dst": "RES02",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT04",
+   "dst": "RES02",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT09",
+   "dst": "RES02",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT09",
+   "dst": "RES02",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT13",
+   "dst": "RES02",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "INT13",
+   "dst": "RES02",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "RES01",
+   "dst": "RES02",
+   "cve": "CVE-9999-00001",
+   "cvss": 9.4,
+   "epss": 0.0047,
+   "kev": false
+  },
+  {
+   "src": "RES01",
+   "dst": "RES02",
+   "cve": "CVE-9999-00006",
+   "cvss": 5.5,
+   "epss": 0.0283,
+   "kev": false
+  },
+  {
+   "src": "INT05",
+   "dst": "RES03",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "INT11",
+   "dst": "RES03",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "RES02",
+   "dst": "RES03",
+   "cve": "CVE-9999-00007",
+   "cvss": 9.4,
+   "epss": 0.1554,
+   "kev": false
+  },
+  {
+   "src": "INT17",
+   "dst": "RES04",
+   "cve": "CVE-9999-00019",
+   "cvss": 7.5,
+   "epss": 0.2764,
+   "kev": false
+  },
+  {
+   "src": "INT17",
+   "dst": "RES04",
+   "cve": "CVE-9999-00024",
+   "cvss": 6.6,
+   "epss": 0.0,
+   "kev": false
+  },
+  {
+   "src": "RES01",
+   "dst": "RES04",
+   "cve": "CVE-9999-00019",
+   "cvss": 7.5,
+   "epss": 0.2764,
+   "kev": false
+  },
+  {
+   "src": "RES01",
+   "dst": "RES04",
+   "cve": "CVE-9999-00024",
+   "cvss": 6.6,
+   "epss": 0.0,
+   "kev": false
+  },
+  {
+   "src": "RES05",
+   "dst": "RES04",
+   "cve": "CVE-9999-00019",
+   "cvss": 7.5,
+   "epss": 0.2764,
+   "kev": false
+  },
+  {
+   "src": "RES05",
+   "dst": "RES04",
+   "cve": "CVE-9999-00024",
+   "cvss": 6.6,
+   "epss": 0.0,
+   "kev": false
+  },
+  {
+   "src": "RES08",
+   "dst": "RES04",
+   "cve": "CVE-9999-00019",
+   "cvss": 7.5,
+   "epss": 0.2764,
+   "kev": false
+  },
+  {
+   "src": "RES08",
+   "dst": "RES04",
+   "cve": "CVE-9999-00024",
+   "cvss": 6.6,
+   "epss": 0.0,
+   "kev": false
+  },
+  {
+   "src": "INT05",
+   "dst": "RES05",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "INT19",
+   "dst": "RES05",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "RES02",
+   "dst": "RES05",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "RES04",
+   "dst": "RES05",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "RES06",
+   "dst": "RES05",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "RES08",
+   "dst": "RES05",
+   "cve": "CVE-9999-00005",
+   "cvss": 9.4,
+   "epss": 0.0039,
+   "kev": false
+  },
+  {
+   "src": "INT17",
+   "dst": "RES06",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT21",
+   "dst": "RES06",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "RES05",
+   "dst": "RES06",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "RES09",
+   "dst": "RES06",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT01",
+   "dst": "RES07",
+   "cve": "CVE-9999-00015",
+   "cvss": 8.8,
+   "epss": 0.0026,
+   "kev": false
+  },
+  {
+   "src": "RES01",
+   "dst": "RES07",
+   "cve": "CVE-9999-00015",
+   "cvss": 8.8,
+   "epss": 0.0026,
+   "kev": false
+  },
+  {
+   "src": "RES04",
+   "dst": "RES07",
+   "cve": "CVE-9999-00015",
+   "cvss": 8.8,
+   "epss": 0.0026,
+   "kev": false
+  },
+  {
+   "src": "INT11",
+   "dst": "RES08",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT22",
+   "dst": "RES08",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "RES06",
+   "dst": "RES08",
+   "cve": "CVE-9999-00002",
+   "cvss": 8.1,
+   "epss": 0.0255,
+   "kev": false
+  },
+  {
+   "src": "INT03",
+   "dst": "RES09",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "RES00",
+   "dst": "RES09",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  },
+  {
+   "src": "RES01",
+   "dst": "RES09",
+   "cve": "CVE-9999-00000",
+   "cvss": 6.9,
+   "epss": 0.0349,
+   "kev": false
+  }
+ ]
+}

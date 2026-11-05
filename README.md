@@ -73,3 +73,10 @@ python src/scan_parser.py data/sample_scan.xml data/topology.json   # -> data/ne
 python src/run_demo.py --data data/network_scan.json
 ```
 Edge `A -> B` (CVE X) exists only if B has an open port whose Nmap `vulners` output lists CVE X **and** the firewall matrix in `topology.json` lets A's zone reach that port. Only `CVE-` ids are kept. Several CVEs between the same two hosts stay as separate edges: the hop's probability is 1 - prod(1 - p) over its unpatched CVEs, and the hop closes only when all of them are patched. `data/sample_scan.xml` is a fictional lab scan for tests.
+
+## Synthetic networks (Phase 3)
+```
+python src/generate_network.py                 # data/generated/net_{20,50,100}_s0.json
+python src/generate_network.py --sizes 30 --seeds 0 1 2
+```
+Seeded and SYNTHETIC (CVE ids are fake `CVE-9999-*`). Zones external -> dmz -> internal -> restricted with lateral edges, a shared CVE pool (popular CVEs label many edges), dead-end hosts with CVSS 9-10 CVEs that lead nowhere, and EPSS skewed towards 0.
