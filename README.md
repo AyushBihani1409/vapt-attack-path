@@ -10,7 +10,7 @@ Requirements: Python 3.10 or newer and Git. No Docker, VMs or scanners needed.
 git clone https://github.com/AyushBihani1409/vapt-attack-path.git
 cd vapt-attack-path
 python -m venv .venv
-# Windows:     .venv\Scripts\activatectivate
+# Windows:     .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
