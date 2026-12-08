@@ -2,6 +2,40 @@
 
 A small, runnable demo for the VAPT project. Everything runs in VS Code with plain Python. No VMs, Docker or scanners are needed for this first test run.
 
+## Install
+
+Requirements: Python 3.10 or newer and Git. No Docker, VMs or scanners needed.
+
+```bash
+git clone https://github.com/AyushBihani1409/vapt-attack-path.git
+cd vapt-attack-path
+python -m venv .venv
+# Windows:     .venv\Scriptsctivate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Check it works, then run everything:
+
+```bash
+pytest                 # run the test suite
+python run_all.py      # tests -> enrichment -> scan parser -> generator -> demos -> experiments
+```
+
+Optional: set an NVD API key for faster CVE enrichment (never commit it; `.env` is git-ignored):
+
+```bash
+# Windows PowerShell: $env:NVD_API_KEY="your-key"
+# macOS/Linux:        export NVD_API_KEY=your-key
+```
+
+View the results website:
+
+```bash
+python src/export_web_data.py
+python -m http.server 8000 --bind 127.0.0.1 --directory web   # open http://127.0.0.1:8000
+```
+
 ## Run it
 
 1. Open this folder in VS Code (`File > Open Folder`).
